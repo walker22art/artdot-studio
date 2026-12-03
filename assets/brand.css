@@ -1,0 +1,466 @@
+/* ==========================================================================
+   art. — brand layer (loads after site.css)
+   Master Brand Guidelines, Edition 04, section 11.3 Website:
+   strict black-and-white grid, wordmark top left, mono navigation,
+   one full-bleed photograph, mono project tags, only photography carries colour.
+   On every page one project is shown in colour; links to other projects are
+   black and white and turn to colour on hover.
+   1 tokens · 2 type · 3 header · 4 black-and-white images · 5 home
+   6 projects · 7 project · 8 forms and other pages · 9 motion · 10 responsive
+   ========================================================================== */
+
+/* ---------- 1. tokens (03_Colour/art_tokens.css, dark ground) ---------- */
+:root{
+  /* light ground (Warm Canvas) since Nov 2026: sketches and material samples sit on the page like paper */
+  --bg:#F8F9FA;                         /* Warm Canvas, dominant ground */
+  --fg:var(--art-pitch-black);          /* #050505 headings and key text */
+  --muted:#4A4A4A;                      /* secondary body, AA on Warm Canvas */
+  --label:#6B6B6B;                      /* small mono labels */
+  --rule:#E3E4E5;                       /* hairlines */
+  --band:#F0F1F2;
+  --surface:#ECEDEE;
+  color-scheme:light;
+}
+body{background:var(--bg); color:var(--fg)}
+.ph{background:var(--surface)}
+::selection{background:var(--fg); color:var(--bg)}
+.muted{color:var(--muted)}
+
+/* ---------- 2. type (section 08: Inter Light, JetBrains Mono labels, Prompt Thai) ---------- */
+.display{font-weight:300}
+.lede{color:var(--muted)}
+.meta{color:inherit}
+.bar{border-bottom-color:var(--rule); color:var(--label)}
+.bar a{color:var(--fg)}
+
+/* ---------- 3. header ---------- */
+.hd{background:var(--bg); color:var(--fg)}
+.hd.is-solid::after{border-color:var(--rule)}
+.nav a{color:var(--label)}
+.nav a:hover, .nav a[aria-current]{color:var(--fg)}
+.lang{color:var(--label)} .lang .on{color:var(--fg)}
+.menu{background:var(--bg)}
+.motion-toggle{display:none}
+
+/* ---------- 4. black-and-white images, colour on hover ---------- */
+/* faded colour at rest (was full B&W); full colour on hover / in view on touch */
+.bw img{filter:saturate(.32) contrast(.88) brightness(1.06); transition:filter .7s var(--ease)}
+a:hover .bw img, a:focus-visible .bw img{filter:none}
+@media (hover:none){
+  /* touch screens: the card nearest the middle of the screen shows its colour (set by site.js) */
+  .pcard.live .bw img{filter:none}
+}
+
+/* ---------- 5. home ---------- */
+.hero{padding-top:8px}
+.hero-frame{display:block; position:relative; height:calc(100svh - var(--hd) - 40px); min-height:460px; max-height:none; background:var(--surface); border:1px solid var(--rule); overflow:hidden; isolation:isolate}
+.hero-frame::after{background:linear-gradient(90deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,0) 60%),linear-gradient(180deg,rgba(5,5,5,0) 45%,rgba(5,5,5,.8) 100%)}
+.hero-in{display:block; padding:clamp(28px,5vw,80px); padding-right:40%}
+.hero-h{display:block; font-size:clamp(44px,6vw,96px); line-height:1.02; letter-spacing:-.03em; color:#fff}
+.hero-th{display:block; margin-top:18px; font-family:var(--font-th); font-weight:300; font-size:clamp(15px,1.3vw,18px); color:var(--art-silver)}
+.hero-tag span{color:var(--fg)}
+.hero-tag{position:absolute; right:clamp(20px,2.4vw,32px); bottom:clamp(20px,2.4vw,32px); z-index:3; background:var(--bg); color:var(--fg); padding:10px 14px; white-space:nowrap}
+.sel{padding-block:var(--s-1) var(--s-1)}
+.pgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--g); row-gap:clamp(48px,5vw,72px); padding-top:clamp(28px,3vw,40px)}
+.pcard{display:block}
+.pcard .tag{display:flex; justify-content:space-between; gap:16px; margin-top:12px; color:var(--label)}
+.pcard .tag b{color:var(--fg); font-weight:400}
+.pc-name{display:block; margin-top:6px; font-size:clamp(20px,1.7vw,24px); font-weight:300; letter-spacing:-.3px; line-height:1.25}
+.statement{padding-block:var(--s-1) var(--s-2)}
+.st-in{display:grid; grid-template-columns:1fr 1fr; column-gap:var(--split); align-items:end; padding-top:clamp(40px,5vw,72px)}
+.st-in .h2{grid-column:1 / 2; font-size:clamp(26px,2.6vw,38px); line-height:1.25; max-width:18em}
+.st-in > a{justify-self:end}
+.invite{background:var(--band)}
+.invite .bar{border-bottom-color:var(--rule)}
+
+/* ---------- 6. projects ---------- */
+.wk-title{margin-top:clamp(32px,4vw,56px)}
+.wk-bar{background:var(--bg); border-color:var(--rule)}
+.filters button, .views button{color:var(--label)}
+.filters button[aria-pressed="true"], .views button[aria-pressed="true"], .filters button:hover, .views button:hover{color:var(--fg)}
+.filters button[aria-pressed="true"]{box-shadow:inset 0 -1px 0 var(--fg)}
+.wk-grid{padding-block:var(--s-1) var(--s-2)}
+@media (hover:hover){
+  .wk-list:hover .wl-row, .wk-list:hover .wl-row .meta{color:#B5B5B5}
+  .wk-list .wl-row:hover{color:var(--fg)}
+  .wk-list .wl-row:hover .meta{color:var(--label)}
+}
+
+/* ---------- 7. project (this project in colour) ---------- */
+.p-title{align-items:flex-end}
+.p-code{display:block; margin-bottom:18px; color:var(--label)}
+.p-hero-wrap{margin-top:8px}
+.p-hero-wrap .p-hero.ph{width:100%; max-height:92svh}
+.p-hero-wrap.tall{max-width:760px}
+.facts div{border-top-color:var(--rule)}
+.facts dd{color:var(--fg)}
+figcaption{color:var(--label)}
+figcaption b{color:var(--fg); font-weight:400}
+.chapter{color:#C9C9C9}
+.p-next{border-top-color:var(--rule)}
+.p-next-in{align-items:center}
+.p-next .display{display:block; margin-bottom:22px}
+.p-next .ph{width:100%; max-width:560px; margin-left:auto}
+.p-foot{border-top-color:var(--rule); color:var(--label)}
+.p-foot a:hover{color:var(--fg)}
+.progress{background:var(--fg)}
+
+/* ---------- 8. forms, buttons, studio, footer, lightbox ---------- */
+.btn{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.btn:hover{background:transparent; color:var(--fg)}
+.btn.ghost{background:transparent; color:var(--fg)}
+.btn.ghost:hover{background:var(--fg); color:var(--bg)}
+.chips label{border-color:#CFCFCF}
+.chips label:hover{border-color:var(--fg)}
+.chips input:checked + label{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.field input,.field select,.field textarea{border-bottom-color:#9A9A9A; color:var(--fg)}
+.field :is(input,select,textarea):focus{border-bottom-color:var(--fg); box-shadow:0 1px 0 0 var(--fg)}
+.field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1'/%3E%3C/svg%3E") no-repeat right 4px center}
+.field select option{background:var(--surface); color:var(--fg)}
+.field ::placeholder{color:#8A8A8A}
+.ready{border-top-color:var(--fg)}
+.ready pre{background:var(--surface); color:var(--fg)}
+.direct div{border-color:var(--rule)}
+.rows, .rows li, .tenets, .tenets li, .pv li, .kv{border-color:var(--rule)}
+.rows p, .prac-note, .name-sec .body, .pv li p{color:var(--muted)}
+.ft{background:var(--bg); border-top:1px solid var(--rule)}
+.ft-desc{color:var(--muted)}
+.ft-base{border-top-color:var(--rule)}
+.ft-sign{color:#C9C9C9}
+.lb{background:var(--bg); color:var(--fg)}
+
+/* ---------- 9. motion: no zoom effects (enlarging an image softens it) ---------- */
+.js .rvi picture{clip-path:none; opacity:0; transition:opacity 1.1s var(--ease)}
+.js .rvi.in picture{opacity:1}
+.js .rvi img, .js .rvi.in img, .js .card:hover .rvi.in img, .js .wcard:hover .rvi.in img,
+.card:hover .ph img, .wcard:hover .ph img, .p-next:hover .ph img{transform:none; animation:none}
+@media (prefers-reduced-motion:reduce){.js .rvi picture{opacity:1}}
+
+/* ---------- 10. responsive ---------- */
+@media (max-width:1100px){
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .hero-frame{height:78svh; min-height:440px}
+  .hero-in{padding:24px 24px 84px; padding-right:24px}
+  .hero-h{font-size:42px}
+  .hero-tag{left:24px; right:auto; bottom:24px}
+  .pgrid{grid-template-columns:1fr}
+  .st-in{grid-template-columns:1fr; row-gap:28px}
+  .st-in > a{justify-self:start}
+  .p-next-in{grid-template-columns:1fr; row-gap:28px}
+  .p-next .ph{margin-left:0}
+}
+
+/* ---------- 11. credibility sections ---------- */
+.facts-strip{padding-block:0 var(--s-1)}
+.facts-strip dl{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.facts-strip dl div{padding:28px 0; border-left:1px solid var(--rule); padding-left:24px}
+.facts-strip dl div:first-child{border-left:0; padding-left:0}
+.facts-strip dt{color:var(--label); margin-bottom:10px}
+.facts-strip dd{font-size:clamp(28px,3vw,44px); font-weight:300; letter-spacing:-.02em; line-height:1}
+.facts-strip > p{margin-top:16px; color:var(--label)}
+.svc, .how{padding-block:var(--s-1)}
+.svc-in{padding-top:clamp(20px,2vw,28px)}
+.svc .prac-note{margin-top:28px; max-width:44em; color:var(--muted)}
+.how-steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--g); padding:clamp(28px,3vw,40px) 0 clamp(32px,3vw,44px); list-style:none; margin:0}
+.how-steps li{border-top:1px solid var(--fg); padding-top:18px}
+.how-steps .meta{display:block; color:var(--label); margin-bottom:22px}
+.how-steps .h3{margin-bottom:10px}
+.how-steps p{color:var(--muted); font-size:14px; line-height:1.6}
+.img-note{margin-top:14px; color:var(--label); letter-spacing:1.5px}
+.p-cta{padding-block:var(--s-1); margin-bottom:var(--s-1); display:grid; grid-template-columns:1fr auto; column-gap:var(--split); row-gap:18px; align-items:end}
+.p-cta .h2{grid-column:1}
+.p-cta .lede{grid-column:1; max-width:34em}
+.p-cta .btn{grid-column:2; grid-row:1 / span 2; align-self:end}
+.faq{margin-top:var(--s-1); padding-bottom:var(--s-1)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer; list-style:none; padding:22px 32px 22px 0; position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; position:absolute; right:0; top:20px; font-weight:300; font-size:22px; color:var(--label)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 24px; max-width:44em; color:var(--muted)}
+.ready.sent{border-top-color:var(--fg)}
+@media (max-width:820px){
+  .facts-strip dl{grid-template-columns:1fr 1fr}
+  .facts-strip dl div:nth-child(3){border-left:0; padding-left:0}
+  .facts-strip dl div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .how-steps{grid-template-columns:1fr 1fr; row-gap:32px}
+  .p-cta{grid-template-columns:1fr}
+  .p-cta .btn{grid-column:1; grid-row:auto; justify-self:start}
+}
+.direct .line-qr, .line-qr{display:flex; align-items:center; grid-template-columns:none; gap:20px; padding:18px 0; border-bottom:1px solid var(--rule)}
+.line-qr img{width:96px; height:96px; background:#fff; padding:6px}
+.line-qr .meta{color:var(--label)}
+@media (hover:none) and (max-width:820px){.line-qr{display:none}}
+
+/* ---------- 12. home hero slideshow: crossfade + slow zoom ---------- */
+.hero-slides{position:absolute; inset:0; z-index:0}
+.hero-slide{position:absolute; inset:0; opacity:0; transition:opacity 1.6s var(--ease-io)}
+.hero-slide.on{opacity:1}
+.hero-slide picture, .hero-slide img{display:block; width:100%; height:100%; object-fit:cover}
+.hero-slide img{transform-origin:var(--origin,50% 50%); backface-visibility:hidden}
+.hero-slide.on img, .hero-slide.out img{animation:heroZoom 9.5s linear both}
+.paused .hero-slide img{animation-play-state:paused}
+@keyframes heroZoom{from{transform:scale(1)} to{transform:scale(1.08)}}
+.hero-frame::after{z-index:1}
+.hero-link{position:absolute; inset:0; z-index:2}
+.hero-in{z-index:3; pointer-events:none}
+.hero-tag{z-index:4}
+.hero-tag:hover{background:var(--fg); color:var(--bg)}
+.hero-ctrl{position:absolute; top:clamp(18px,2.2vw,28px); right:clamp(20px,2.4vw,32px); z-index:4; display:flex; align-items:center; gap:18px; color:#fff; background:rgba(5,5,5,.6); padding:8px 14px}
+.hero-ctrl button{background:none; border:0; border-bottom:1px solid rgba(255,255,255,.55); color:#fff; font:inherit; letter-spacing:inherit; text-transform:inherit; padding:4px 0; cursor:pointer}
+.hero-ctrl button:hover{border-bottom-color:#fff}
+.hero-bar{z-index:4; height:1px; background:rgba(255,255,255,.85)}
+.hero-bar.run{animation-duration:7000ms}
+@media (prefers-reduced-motion:reduce){
+  .hero-slide.on img, .hero-slide.out img{animation:none}
+  .hero-slide{transition-duration:.4s}
+}
+
+/* 14. film grain over imagery: one consistent grain at every size. Toggle: set --grain:0 */
+:root{--grain:.2}
+.ph::after, .hero-slides::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:url(brand/grain.png) repeat; background-size:192px 192px; mix-blend-mode:overlay; opacity:var(--grain)}
+.cut .ph::after{display:none}
+@media (prefers-contrast:more){.ph::after, .hero-slides::after{display:none}}
+
+/* 15. process pieces floating inside the story (cut-outs, transparent ground) */
+.cut .ph{background:none}
+.cut .zoom{display:block; width:100%}
+.cut figcaption{display:block; margin-top:10px; padding-top:0; border:0; color:var(--label)}
+.cut figcaption::before,.cut figcaption::after{display:none}
+.cut figcaption ol{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 22px}
+.cut figcaption li{display:flex; gap:10px} .cut figcaption li b{color:var(--fg); font-weight:400}
+.x-spread{position:relative; margin-block:clamp(40px,7vw,120px)}
+.x-sk{grid-column:1 / span 7; position:relative; z-index:1}
+.x-axo{grid-column:8 / span 5; grid-row:1; margin-top:clamp(60px,9vw,180px); position:relative; z-index:2}
+.x-sk{grid-row:1}
+.x-mat{position:relative; margin-block:clamp(48px,8vw,140px)}
+/* samples sit on the page next to their list, never on top of a render */
+.x-m{grid-column:1 / -1; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--g); align-items:end}
+.x-m .zoom{grid-column:5 / -1; grid-row:1}
+.x-m figcaption{grid-column:1 / span 4; grid-row:1; margin:0 0 clamp(20px,3vw,48px)}
+.x-m figcaption ol{grid-template-columns:1fr}
+.story .x-spread + .p-text{margin-top:0}
+@media (max-width:820px){
+  .x-sk{grid-column:1 / -1}
+  .x-sk{grid-row:auto}
+  .x-axo{grid-column:1 / -1; grid-row:auto; margin-top:48px}
+  .x-m .zoom{grid-column:1 / -1}
+  .x-m figcaption{grid-column:1 / -1; grid-row:2; margin:12px 0 0}
+  .x-m figcaption ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ================================================================
+   16. Clean pass (Nov 2026): fewer lines, more air, images carry the style.
+   Colours and type unchanged.
+   ================================================================ */
+:root{--air:clamp(96px,14vw,240px)}
+.bar{border-bottom:0; padding-bottom:0}
+.facts div{border-top:0}
+section + section{margin-top:0}
+
+/* home: headline on the canvas, then the image band */
+.hero2{padding-top:clamp(48px,9vw,150px)}
+.hero2-top{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--g); align-items:end; margin-bottom:clamp(36px,5vw,72px)}
+.hero2-h{grid-column:2 / span 8; margin:0; font-size:clamp(44px,7.4vw,124px); line-height:.98; letter-spacing:-.035em; font-weight:300}
+.hero2-th{grid-column:10 / span 3; max-width:17em; margin:0 0 .6em; color:var(--label); font-size:13px; line-height:1.7}
+.hero2-frame{position:relative; aspect-ratio:16/8; height:auto !important; min-height:0 !important; max-height:none; border:0 !important; overflow:hidden}
+.hero2-frame::after{display:none}
+.hero2 .hero-in{display:none}
+.hero2-cap{display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; color:var(--label)}
+.hero2-cap .hero-tag{position:static; background:none; padding:0; color:var(--fg); border:0}
+.hero2-cap .hero-tag:hover{background:none; color:var(--fg); text-decoration:underline; text-underline-offset:4px}
+.hero2-cap .hero-ctrl{position:static; background:none; padding:0; color:var(--label); display:flex; gap:18px}
+.hero2-cap .hero-ctrl button{color:var(--label)}
+.hero2 .hero-bar{top:auto; bottom:0; height:1px; background:rgba(255,255,255,.7)}
+
+/* home: an editorial sequence instead of a uniform grid */
+.sel2{padding-top:var(--air)}
+.ed{row-gap:clamp(56px,8vw,140px); align-items:start}
+.ecard{display:block; color:inherit; text-decoration:none}
+.ecard.low{margin-top:clamp(80px,16vw,300px)}
+.ecard .ph img{transition:filter .9s var(--ease)}
+.ec-line{display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:14px}
+.ec-name{font-size:15px; letter-spacing:.01em; color:var(--fg)}
+.ec-line .meta{color:var(--label)}
+.sel2-all{display:inline-block; margin-top:clamp(56px,7vw,120px); color:var(--fg)}
+.quiet{padding-block:var(--air); display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--g); row-gap:28px}
+.quiet .h2{grid-column:3 / span 7; margin:0; font-weight:300}
+.quiet .lk{grid-column:3 / span 4; color:var(--fg)}
+
+/* contact band: plain canvas, no fill */
+.invite{background:none; padding-block:var(--air)}
+.invite .bar{display:none}
+
+/* project pages: quieter header and captions */
+.p-title{margin-top:clamp(40px,6vw,100px)}
+.img-note{opacity:.8}
+.story figcaption .num, .story figcaption b{display:none}
+.p-cta{border:0}
+
+@media (max-width:820px){
+  .hero2-top{display:block}
+  .hero2-h{font-size:clamp(40px,12vw,64px)}
+  .hero2-th{margin-top:18px}
+  .hero2-frame{aspect-ratio:4/5}
+  .ed .ecard{grid-column:1 / -1 !important}
+  .ed .ecard:nth-child(even){margin-left:18%}
+  .ed .ecard:nth-child(odd){margin-right:8%}
+  .ecard.low{margin-top:0}
+  .quiet .h2, .quiet .lk{grid-column:1 / -1}
+}
+.x-axo figcaption ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* axonometric build-up sequence */
+.x-seq .seq-stack{display:grid}
+.x-seq .seq-f{grid-area:1 / 1; opacity:0; transition:opacity .7s var(--ease)}
+.x-seq .seq-f.on{opacity:1}
+.x-seq .ph{background:none}
+.x-seq .ph::after{display:none}
+.cut figcaption ol.seq-steps{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 22px}
+.seq-steps button{color:var(--label); padding:0; background:none; border:0; font:inherit; cursor:pointer; display:flex; gap:8px}
+.seq-steps button b{font-weight:400}
+.seq-steps button[aria-pressed="true"]{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.x-seq .seq-f{transition:none}}
+
+/* 17. focus pull — blurred titles (from the IG title card) */
+@keyframes focusIn{from{filter:blur(18px); opacity:.25; letter-spacing:-.01em} to{filter:blur(0); opacity:1}}
+.focus-in{animation:focusIn 1.7s cubic-bezier(.2,.7,.2,1) .15s both; will-change:filter}
+.p-title{position:relative; isolation:isolate}
+.ghost-t{position:absolute; z-index:-1; left:-.04em; top:50%; transform:translateY(-58%); white-space:nowrap; pointer-events:none; user-select:none;
+  font-weight:300; text-transform:uppercase; letter-spacing:-.04em; line-height:.9; font-size:clamp(84px,17vw,300px); color:var(--fg); opacity:.13; filter:blur(clamp(8px,1.1vw,18px))}
+.p-title .ghost-t{animation:focusGhost 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes focusGhost{from{filter:blur(40px); opacity:0} to{opacity:.13}}
+.wrap:has(> .p-title){overflow-x:clip}
+.talk{position:relative; isolation:isolate; overflow:clip; display:grid; place-items:center; min-height:clamp(320px,46vw,620px); margin-top:clamp(64px,9vw,140px); border-top:1px solid var(--rule, #e2e2e2)}
+.talk .ghost-t{left:50%; transform:translate(-50%,-55%); opacity:.16; font-size:clamp(76px,15vw,260px)}
+.talk-in{display:flex; gap:clamp(18px,3vw,40px); flex-wrap:wrap; justify-content:center; color:var(--fg)}
+.talk-in a{color:var(--fg)}
+@media (prefers-reduced-motion: reduce){.focus-in,.p-title .ghost-t{animation:none}}
+@media (max-width:820px){
+  .ghost-t{font-size:24vw; opacity:.16}
+  .talk .ghost-t{white-space:normal; width:100%; text-align:center; line-height:.86; font-size:25vw}
+}
+
+/* 18. landing pages (restaurant design / home design) */
+.ld-cta{display:flex; flex-wrap:wrap; align-items:center; gap:20px 32px; margin-top:clamp(28px,4vw,48px)}
+.ld-end{display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px}
+.ld-note{padding:clamp(40px,6vw,88px) 0}
+.ld-note .h2{max-width:22ch}
+.ld-note .body{max-width:60ch; margin-top:20px}
+.ld-work .sel2-all{display:inline-block; margin-top:28px}
+@media (max-width:820px){ .ld-cta .btn, .ld-end .btn{width:100%; justify-content:space-between} }
+.ld-cta{margin-bottom:clamp(24px,4vw,48px)}
+.ld-note + .prac{padding-top:clamp(32px,5vw,72px)}
+
+/* home: two doors to the landing pages */
+.doors{display:grid; grid-template-columns:1fr 1fr; gap:var(--g); padding-bottom:var(--air)}
+.door{display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3vw,40px); border:1px solid var(--rule); min-height:220px; justify-content:space-between}
+.door .h2{margin:0; font-weight:300}
+.door:hover{background:var(--fg); color:var(--bg)}
+.door:hover .meta{color:inherit}
+@media (max-width:820px){ .doors{grid-template-columns:1fr} .door{min-height:170px} }
+
+/* 19. home: full-bleed opening image, dark statement band (Nov 2026) */
+@keyframes dotFlick{0%,100%{opacity:1} 44%{opacity:1} 48%{opacity:.12} 52%{opacity:1} 72%{opacity:.3} 76%{opacity:1}}
+.hero3{margin-top:calc(var(--hd) * -1); padding-top:var(--hd); background:#050505}
+.hero3-frame{height:calc(100svh - var(--hd)) !important; min-height:520px !important; max-height:none !important; border:0 !important}
+.hero3-frame::after{background:linear-gradient(180deg,rgba(5,5,5,.18) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,.2) 55%,rgba(5,5,5,.78) 100%)}
+.hero3-in{position:absolute; z-index:3; left:var(--m); right:var(--m); bottom:clamp(64px,7vw,104px); pointer-events:none; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--g); align-items:end}
+.hero3-h{grid-column:1 / span 9; margin:0; color:#fff; font-size:clamp(44px,8.2vw,148px); line-height:.96; letter-spacing:-.035em; font-weight:300}
+.hero3-th{grid-column:10 / span 3; margin:0 0 .7em; max-width:17em; color:rgba(255,255,255,.78); font-size:13px; line-height:1.7}
+.hero3-foot{position:absolute; z-index:4; left:var(--m); right:var(--m); bottom:clamp(20px,2.4vw,32px); display:flex; justify-content:space-between; align-items:center; gap:18px; color:#fff}
+.hero3 .hero-tag{position:static; background:none; padding:0; color:#fff}
+.hero3 .hero-tag span, .hero3 .hero-tag span + span{color:#fff}
+.hero3 .hero-tag:hover{background:none; color:#fff; text-decoration:underline; text-underline-offset:4px}
+.hero3 .hero-ctrl{position:static; background:none; padding:0; color:#fff}
+.hero3 .hero-bar{top:auto; bottom:0}
+.hero3-cue{display:flex; align-items:center; gap:12px; color:rgba(255,255,255,.8)}
+.hero3-cue .braille{width:46px; height:auto; color:#fff}
+.hero3-cue .braille path, .hero3-cue .braille circle{animation:dotFlick 4.6s steps(1,end) infinite}
+.hero3-cue .braille :nth-child(3n+2){animation-delay:-1.3s}
+.hero3-cue .braille :nth-child(3n){animation-delay:-2.9s}
+@media (prefers-reduced-motion:reduce){.hero3-cue .braille path, .hero3-cue .braille circle{animation:none}}
+@media (max-width:820px){
+  .hero3-frame{min-height:560px !important}
+  .hero3-in{display:block; bottom:76px}
+  .hero3-h{font-size:clamp(42px,13vw,72px)}
+  .hero3-th{margin:16px 0 0}
+  .hero3-cue span{display:none}
+}
+
+.quiet.dark{background:#050505; color:#f8f9fa; box-shadow:0 0 0 100vmax #050505; clip-path:inset(0 -100vmax); margin-top:var(--air); padding-block:calc(var(--air) * .8)}
+.quiet.dark .h2{grid-column:2 / span 10; font-size:clamp(28px,4.3vw,68px); line-height:1.18; letter-spacing:-.02em; color:#f8f9fa}
+.quiet.dark .w{transition:opacity .3s linear}
+.quiet.dark .lk{grid-column:2 / span 6; color:#f8f9fa}
+.quiet.dark + .doors{margin-top:var(--air)}
+@media (max-width:820px){.quiet.dark .h2, .quiet.dark .lk{grid-column:1 / -1}}
+html[lang="th"] .hero3-h{font-size:clamp(42px,8.2vw,148px); font-weight:300; line-height:.96; letter-spacing:-.035em}
+html[lang="th"] .quiet.dark .h2{font-weight:300; font-size:clamp(26px,3.6vw,56px); line-height:1.35; letter-spacing:0}
+@media (max-width:820px){html[lang="th"] .hero3-h{font-size:clamp(42px,13vw,72px)}}
+.hero3 .hero-ctrl, .hero3 .hero-ctrl span, .hero3 .hero-tag{white-space:nowrap}
+@media (max-width:820px){.hero3-foot{gap:10px} .hero3 .hero-tag span:last-child{max-width:22vw; overflow:hidden; text-overflow:ellipsis}}
+
+/* hero: camera clips (grain is baked into the video, so the CSS grain steps aside while one plays) */
+.hero-slide video.hero-vid{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s var(--ease)}
+.hero-slide.vid-on video.hero-vid{opacity:1}
+.hero-slide.has-vid.on img, .hero-slide.has-vid.out img{animation:none}
+.hero-slides:has(.hero-slide.on.vid-on)::after{opacity:0; transition:opacity .8s}
+
+/* 22. generative braille field + curtain reveal (Nov 30) */
+.quiet.dark{position:relative; isolation:isolate}
+.quiet.dark .dotfield{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.js .ecard .rvi picture{opacity:1; clip-path:inset(100% 0 0 0); transition:clip-path 1.25s cubic-bezier(.77,0,.18,1)}
+.js .ecard .rvi.in picture{clip-path:inset(0 0 0 0)}
+.js .ecard .rvi img{transform:scale(1.14); transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+.js .ecard .rvi.in img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.js .ecard .rvi picture{clip-path:none}.js .ecard .rvi img{transform:none}}
+
+/* 23. contact: floating dock, quick messages, reassurance, social (Dec 1) */
+.dock{position:fixed; right:clamp(14px,2.2vw,28px); bottom:clamp(14px,2.2vw,28px); z-index:60; display:flex; flex-direction:column; align-items:flex-end; gap:10px; opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .4s var(--ease), transform .4s var(--ease)}
+.dock.show{opacity:1; transform:none; pointer-events:auto}
+.dock.hide{display:none}
+.dock-b{display:inline-flex; align-items:center; gap:10px; font:500 14px/1 var(--sans,inherit); letter-spacing:.01em; color:#f8f9fa; background:#0a0a0a; border:0; border-radius:999px; padding:14px 20px; cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.dock-b:hover{background:#000}
+.dock-dot{width:7px; height:7px; border-radius:50%; background:#f8f9fa; animation:dockPulse 2.4s ease-in-out infinite}
+@keyframes dockPulse{0%,100%{opacity:.35}50%{opacity:1}}
+.dock-p{width:min(340px,calc(100vw - 28px)); background:#f8f9fa; color:#0a0a0a; border:1px solid rgba(0,0,0,.1); border-radius:14px; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,.18); display:none}
+.dock[data-open="true"] .dock-p{display:block}
+.dock-h{font-size:17px; font-weight:500; margin:0 0 4px}
+.dock-s{margin:0 0 14px; text-transform:none; letter-spacing:0; line-height:1.5; opacity:.7}
+.dock-ch{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(0,0,0,.08)}
+.dock-ch a{padding:8px 12px; border:1px solid rgba(0,0,0,.15); border-radius:999px}
+.dock-ch a:hover{background:#0a0a0a; color:#f8f9fa}
+.quick{display:flex; flex-direction:column; gap:6px}
+.qchip{display:flex; justify-content:space-between; gap:12px; align-items:center; padding:11px 14px; border-radius:10px; background:rgba(0,0,0,.05); font-size:14px; line-height:1.35; text-decoration:none; color:inherit}
+.qchip:hover{background:#0a0a0a; color:#f8f9fa}
+.qbox{margin-top:28px}
+.qbox .meta, .qbox h3{margin-bottom:10px}
+.invite .qbox{max-width:520px}
+.invite .qchip{background:rgba(0,0,0,.05)}
+.assure{max-width:560px; margin-top:18px; line-height:1.6; opacity:.8}
+.assure-s{margin-top:14px; text-transform:none; letter-spacing:.02em; opacity:.7}
+.social{display:flex; flex-wrap:wrap; gap:14px; margin-top:12px}
+.motion-paused .dock-dot{animation:none; opacity:1}
+@media (prefers-reduced-motion:reduce){.dock-dot{animation:none; opacity:1}}
+@media print{.dock{display:none}}
+.quick{align-items:stretch; width:100%}
+.qchip{width:100%; box-sizing:border-box; text-align:left}
+.qbox{width:100%}
+
+/* 24. budget estimate (restaurant landing) */
+.est h2{max-width:22ch; margin:clamp(16px,3vw,28px) 0 clamp(24px,4vw,40px)}
+.est-f{display:grid; gap:28px; max-width:760px}
+.est-f fieldset{border:0; padding:0; margin:0}
+.est-f legend{margin-bottom:12px}
+.est-f .field{max-width:220px}
+.est-lv label{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left}
+.est-lv small{font-size:12px; opacity:.7; font-weight:400}
+.est-out{margin-top:clamp(32px,5vw,56px); padding-top:24px; border-top:1px solid currentColor; max-width:760px}
+.est-n{margin:8px 0 12px; font-variant-numeric:tabular-nums}
+.est-note{max-width:60ch; margin-bottom:24px}
+@media (max-width:820px){ .est-out .btn{width:100%; justify-content:space-between} }
+.est{padding-bottom:clamp(56px,8vw,112px)} .est-out .assure-s{margin-top:16px}
+.est-low{margin:-12px 0 24px; font-weight:500}

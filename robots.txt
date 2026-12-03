@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artdot-studio.com/sitemap.xml

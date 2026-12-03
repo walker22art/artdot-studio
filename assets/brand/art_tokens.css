@@ -1,0 +1,14 @@
+:root {
+  --art-pitch-black: #050505;  /* Dominant ground, 70% */
+  --art-surface-black: #0A0A0A;  /* Cards and panels */
+  --art-graphite: #1A1A1A;  /* Hairlines, dividers */
+  --art-steel: #777777;  /* Labels, captions (14 px min) */
+  --art-silver: #CCCCCC;  /* Thai and secondary body on dark */
+  --art-pure-white: #FFFFFF;  /* Logo, headings, 10% */
+  --art-warm-canvas: #F8F9FA;  /* Physical stationery */
+  --art-phi-red: #FF3333;  /* Dimensions and annotations ONLY */
+  --art-blueprint-blue: #3388FF;  /* Blueprint overlays ONLY */
+  --art-font-en: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --art-font-th: 'Prompt', 'Noto Sans Thai', sans-serif;
+  --art-font-mono: 'JetBrains Mono', Menlo, Consolas, monospace;
+}
