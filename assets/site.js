@@ -37,6 +37,40 @@
     if (a.dataset.track) track(a.dataset.track, { page_path: location.pathname });
     if (a.dataset.q) track('quick_message', { message: a.dataset.q, page_path: location.pathname });
   });
+  /* desktop: line.me/R/oaMessage only works on phones (on a computer it lands on LINE's homepage).
+     Show a QR of the same link instead: scan with the phone and the message is typed in LINE, ready to send. */
+  var DESK = matchMedia('(hover:hover) and (pointer:fine)').matches && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  function qrLib(cb) {
+    if (window.qrcode) return cb();
+    var s = document.createElement('script'); s.src = '/assets/qr.js'; s.onload = cb; document.head.appendChild(s);
+  }
+  function lineQR(url) {
+    var th = (document.documentElement.lang || '').indexOf('th') === 0;
+    var msg = ''; try { msg = decodeURIComponent(url.split('/?')[1] || ''); } catch (er) {}
+    var d = document.getElementById('lqr');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'lqr'; d.className = 'lqr';
+      d.innerHTML = '<button class="lqr-x" type="button" aria-label="Close">×</button><p class="meta lqr-h"></p><div class="lqr-c"></div><p class="lqr-s"></p><p class="lqr-m"></p><div class="lqr-a"><button class="btn" type="button" data-c></button><a class="btn ghost" target="_blank" rel="noopener" data-p></a></div>';
+      document.body.appendChild(d);
+      d.querySelector('.lqr-x').addEventListener('click', function () { d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    }
+    d.querySelector('.lqr-h').textContent = th ? 'ส่งข้อความทาง LINE' : 'Message us on LINE';
+    d.querySelector('.lqr-s').textContent = th ? 'สแกนด้วยกล้องมือถือ LINE จะเปิดพร้อมข้อความนี้ กดส่งได้เลย' : 'Scan with your phone camera. LINE opens with this message typed in, ready to send.';
+    d.querySelector('.lqr-m').textContent = msg;
+    var cb = d.querySelector('[data-c]'); cb.textContent = th ? 'คัดลอกข้อความ' : 'Copy message';
+    cb.onclick = function () { try { navigator.clipboard.writeText(msg); cb.textContent = th ? 'คัดลอกแล้ว' : 'Copied'; } catch (er) {} };
+    var pc = d.querySelector('[data-p]'); pc.textContent = th ? 'ใช้ LINE บนคอม: เพิ่มเพื่อน' : 'LINE on this computer: add us'; pc.href = (D && D.config && D.config.lineUrl) || 'https://line.me/R/ti/p/' + (url.match(/oaMessage\/([^/]+)/) || [, ''])[1];
+    var box = d.querySelector('.lqr-c'); box.innerHTML = '';
+    qrLib(function () { var q = qrcode(0, 'L'); q.addData(url); q.make(); box.innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }); });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  document.addEventListener('click', function (e) {
+    if (!DESK || e.defaultPrevented) return;
+    var a = e.target && e.target.closest ? e.target.closest('a') : null; if (!a) return;
+    var h = a.href || '';
+    if (/line\.me\/R\/oaMessage\//.test(h) && !/[?&]direct=1/.test(location.search)) { e.preventDefault(); lineQR(h); }
+  });
   var FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
   var LANG = 'en';
   try { LANG = localStorage.getItem('artdot-lang') === 'th' ? 'th' : 'en'; } catch (e) {}
