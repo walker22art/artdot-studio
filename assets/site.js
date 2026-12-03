@@ -675,9 +675,9 @@
     ['No numbers we have not checked', 'ไม่ให้ตัวเลขที่ยังไม่ได้ตรวจ', 'Prices and dates are given after the site visit, in writing, never guessed on the first call.', 'ราคาและกำหนดการแจ้งหลังดูหน้างาน เป็นลายลักษณ์อักษร ไม่เดาตั้งแต่สายแรก']
   ];
   var LBUDGET = [
-    ['1. Set the budget together', '1. ตั้งงบด้วยกันตั้งแต่วันแรก', 'Before any drawing, we agree what you want to spend and what it must cover.', 'ก่อนเริ่มวาด เราตกลงกันว่าจะใช้งบเท่าไร และงบนั้นต้องครอบคลุมอะไรบ้าง'],
-    ['2. Design to that budget', '2. ออกแบบและเลือกวัสดุตามงบ', 'Every material and furniture item is listed with its price, so the design and the money move together.', 'วัสดุและเฟอร์นิเจอร์ทุกรายการระบุราคา แบบกับงบจึงเดินไปด้วยกันตลอด'],
-    ['3. Know the price before you build', '3. รู้ราคาก่อนลงมือสร้าง', 'Contractor quotes are compared before construction, and any change comes with its cost before you approve it.', 'เทียบใบเสนอราคาผู้รับเหมาก่อนสร้าง และทุกการเปลี่ยนแปลงแจ้งผลต่องบให้คุณก่อนอนุมัติ']
+    ['Set the budget together', 'ตั้งงบด้วยกันตั้งแต่วันแรก', 'Before any drawing, we agree what you want to spend and what it must cover.', 'ก่อนเริ่มวาด เราตกลงกันว่าจะใช้งบเท่าไร และงบนั้นต้องครอบคลุมอะไรบ้าง'],
+    ['Design to that budget', 'ออกแบบและเลือกวัสดุตามงบ', 'Every material and furniture item is listed with its price, so the design and the money move together.', 'วัสดุและเฟอร์นิเจอร์ทุกรายการระบุราคา แบบกับงบจึงเดินไปด้วยกันตลอด'],
+    ['Know the price before you build', 'รู้ราคาก่อนลงมือสร้าง', 'Contractor quotes are compared before construction, and any change comes with its cost before you approve it.', 'เทียบใบเสนอราคาผู้รับเหมาก่อนสร้าง และทุกการเปลี่ยนแปลงแจ้งผลต่องบให้คุณก่อนอนุมัติ']
   ];
   var LSIZE = [
     ['Kiosk · small café', 'คีออสก์ · คาเฟ่เล็ก', 'Under 30 sqm. Every centimetre has to work: counter, storage, queue and one corner people photograph.', 'ไม่เกิน 30 ตร.ม. ทุกเซนติเมตรต้องใช้งานได้ ทั้งเคาน์เตอร์ ที่เก็บของ ที่ต่อคิว และมุมที่คนอยากถ่ายรูป'],
@@ -729,12 +729,14 @@
     var cards = d.work.slice(1).map(function (id) { return BY[id]; }).filter(Boolean);
     var hasL = !!(C.line && C.lineUrl), thL = LANG === 'th' && hasL, N = 0;
     /* Thai visitors: LINE first. Everyone else: the brief form first, LINE as the alternative. */
-    var main1 = thL ? '<a class="btn" href="' + esc(C.lineUrl) + '" target="_blank" rel="noopener">' + esc(l(d.cta)) + ' ทาง LINE<span aria-hidden="true">→</span></a>' : '<a class="btn" href="' + ctaHref + '">' + esc(l(d.cta)) + '<span aria-hidden="true">→</span></a>';
+    var main1 = thL ? '<a class="btn" href="' + esc(lineMsg('สวัสดีครับ/ค่ะ สนใจปรึกษา' + (k === 'home' ? 'ออกแบบบ้าน' : 'ออกแบบร้าน') + ' (ปรึกษาฟรี)')) + '" target="_blank" rel="noopener" data-track="hero_line">' + esc(l(d.cta)) + ' ทาง LINE<span aria-hidden="true">→</span></a>' : '<a class="btn" href="' + ctaHref + '">' + esc(l(d.cta)) + '<span aria-hidden="true">→</span></a>';
     var alt1 = thL ? '<a class="btn ghost" href="' + ctaHref + '">กรอกฟอร์ม</a>' : (hasL ? '<a class="btn ghost" href="' + esc(C.lineUrl) + '" target="_blank" rel="noopener">LINE ' + esc(C.line) + '</a>' : '');
     return '<section class="top wrap">' + bar('—', l(d.bar), '<span class="muted">' + T('Bangkok') + '</span>') +
         '<div class="st-head"><h1 class="display focus-in">' + esc(l(d.h1)) + '</h1><p class="lede muted rv">' + esc(l(d.lede)) + '</p></div>' +
         '<div class="ld-cta rv">' + main1 + (d.est ? '<a class="btn ghost" href="#" data-go="est">' + esc(l(['Not sure of budget? Estimate it', 'ยังไม่รู้งบ? ลองประเมิน'])) + '</a>' : '<a class="lk meta" href="#/work">' + esc(l(d.cta2)) + ' →</a>') + '</div>' +
-        '<p class="assure-s meta rv">' + esc(l(['Free consultation · no obligation · reply within one working day', 'ปรึกษาฟรี · ไม่มีข้อผูกมัด · ตอบภายใน 1 วันทำการ'])) + '</p></section>' +
+        '<p class="assure-s meta rv">' + esc(l(['Free consultation · no obligation · reply within one working day', 'ปรึกษาฟรี · ไม่มีข้อผูกมัด · ตอบภายใน 1 วันทำการ'])) + '</p>' +
+        (hasL ? '<div class="ld-ask rv"><p class="ld-ask-h">' + esc(l(['Talk directly to the designer. No drawings or budget needed, ask anything.', 'คุยกับนักออกแบบโดยตรง ไม่ต้องมีแบบ ไม่ต้องรู้งบ ถามอะไรก็ได้'])) + '</p><p class="meta">' + esc(l(['Or tap a question to send it now', 'หรือแตะคำถามด้านล่าง ส่งได้ทันที'])) + '</p>' + quickLinks(3) + '</div>' : '') +
+        '</section>' +
       '<figure class="wrap">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + '<figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
       (d.est ? '<section class="prac wrap">' + bar(nn(++N), l(['Budget control in three steps', 'คุมงบ 3 ขั้น'])) + rows(LBUDGET.map(pair)) + '</section>' +
         '<section class="prac wrap">' + bar(nn(++N), l(['Every size of shop', 'รับทุกขนาดร้าน'])) + rows(LSIZE.map(pair)) + '</section>' + estBlock(l) : '') +

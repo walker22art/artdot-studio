@@ -476,3 +476,12 @@ html[lang="th"] .quiet.dark .h2{font-weight:300; font-size:clamp(26px,3.6vw,56px
 .lqr-m{margin:0 0 20px; padding:12px 14px; background:rgba(0,0,0,.05); font-size:14px; text-align:left}
 .lqr-a{display:grid; gap:10px}
 .lqr-a .btn{width:100%; justify-content:center}
+
+/* 26. approachability: readable Thai buttons, ask-anything block in landing hero */
+html[lang^=th] .btn{font-family:var(--sans,inherit); font-size:15px; letter-spacing:.01em; text-transform:none; font-weight:500}
+.ld-ask{margin-top:clamp(28px,4vw,44px); max-width:560px}
+.ld-ask-h{font-size:clamp(16px,1.4vw,18px); line-height:1.5; margin:0 0 6px}
+.ld-ask .meta{margin:0 0 12px}
+.ld-ask .quick{display:grid; gap:8px}
+.ld-ask .qchip{font-size:15px; padding:13px 16px}
+.ld-ask{margin-bottom:clamp(32px,5vw,56px)}
