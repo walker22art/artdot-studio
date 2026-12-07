@@ -825,7 +825,7 @@
     initSeq();
     observe(); onScroll(); initEditorialMotion();
     track('page_view', { page_title: doc.title, page_location: location.href, page_path: location.pathname + location.search + (PATH ? '' : location.hash) });
-    if (dock) { dockRefresh(); dock.classList.toggle('show', r.name !== 'home' || scrollY > innerHeight * 0.35); dock.classList.toggle('hide', r.name === 'contact'); }
+    if (dock) { dockRefresh(); dock.classList.add('show'); }
     motionButton.textContent = root.classList.contains('motion-paused') ? (LANG==='th'?'หยุดภาพเคลื่อนไหวแล้ว':'Motion off') : (LANG==='th'?'หยุดภาพเคลื่อนไหว':'Pause motion');
   }
   function navigate() {
@@ -875,27 +875,19 @@
 
   /* floating contact: one quiet button on every page that opens the ways to reach us */
   var dock = doc.createElement('div'); dock.className = 'dock'; dock.setAttribute('data-open', 'false');
+  /* floating LINE button on every page, always visible: one tap opens a chat with a greeting typed in
+     (on a computer the QR dialog takes over, see lineQR) */
+  var LINE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.6 2 11.03c0 3.97 3.55 7.3 8.35 7.93.32.07.77.21.88.49.1.25.07.65.03.9l-.14.85c-.04.25-.2.98.86.53 1.06-.44 5.72-3.37 7.8-5.77C21.21 14.4 22 12.8 22 11.03 22 6.6 17.52 3 12 3zM8.1 13.4H6.1a.53.53 0 0 1-.53-.53V8.9a.53.53 0 1 1 1.06 0v3.44H8.1a.53.53 0 1 1 0 1.06zm2.06-.53a.53.53 0 1 1-1.06 0V8.9a.53.53 0 1 1 1.06 0v3.97zm4.78 0a.53.53 0 0 1-.95.32l-2.04-2.78v2.46a.53.53 0 1 1-1.06 0V8.9a.53.53 0 0 1 .95-.32l2.04 2.78V8.9a.53.53 0 1 1 1.06 0v3.97zm3.2-2.51a.53.53 0 1 1 0 1.06h-1.47v.92h1.47a.53.53 0 1 1 0 1.06h-2a.53.53 0 0 1-.53-.53V8.9c0-.29.24-.53.53-.53h2a.53.53 0 1 1 0 1.06h-1.47v.93h1.47z"/></svg>';
   function dockHTML() {
-    var th = LANG === 'th', ch = [];
-    if (C.lineUrl) ch.push(['LINE', C.lineUrl]);
-    if (C.messenger) ch.push(['Messenger', C.messenger]);
-    if (C.whatsapp && !th) ch.splice(1, 0, ['WhatsApp', C.whatsapp]);
-    if (C.instagram) ch.push(['Instagram', C.instagram]);
-    if (C.phone) ch.push([th ? 'โทร' : 'Call', 'tel:' + C.phone.replace(/[^+\d]/g, '')]);
-    return '<div class="dock-p" id="dockp" role="dialog" aria-label="' + (th ? 'ติดต่อ art.' : 'Contact art.') + '">' +
-      '<p class="dock-h">' + (th ? 'ปรึกษาฟรี ไม่มีข้อผูกมัด' : 'Free consultation, no obligation') + '</p>' +
-      '<p class="dock-s meta">' + (th ? 'ยังไม่มีแบบหรืองบชัดก็ทักได้ · คุยกับผู้ออกแบบโดยตรง · ตอบภายใน 1 วันทำการ' : 'No plan or budget needed yet · talk to the designer · reply within one working day') + '</p>' +
-      quickLinks(3) +
-      '<div class="dock-ch">' + ch.map(function (x) { return '<a class="meta" href="' + esc(x[1]) + '"' + (/^tel:/.test(x[1]) ? '' : ' target="_blank" rel="noopener"') + '>' + x[0] + '</a>'; }).join('') + '</div></div>' +
-      '<button class="dock-b" type="button" aria-expanded="false" aria-controls="dockp"><span class="dock-dot" aria-hidden="true"></span>' + (th ? 'ปรึกษาฟรี' : 'Free consultation') + '</button>';
+    var th = LANG === 'th';
+    if (!C.line) return '';
+    return '<a class="dock-b dock-line" href="' + esc(lineMsg(th ? 'สวัสดีครับ/ค่ะ สนใจปรึกษาออกแบบ (ปรึกษาฟรี)' : 'Hello, I would like a free design consultation.')) + '" target="_blank" rel="noopener" data-track="float_line">' + LINE_SVG + '<span>' + (th ? 'ทัก LINE ปรึกษาฟรี' : 'Chat on LINE') + '</span></a>';
   }
   function dockSet(o) { dock.setAttribute('data-open', String(o)); var b = dock.querySelector('.dock-b'); if (b) b.setAttribute('aria-expanded', String(o)); if (o) track('dock_open', { page_path: location.pathname }); }
-  dock.addEventListener('click', function (e) { if (e.target.closest('.dock-b')) dockSet(dock.getAttribute('data-open') !== 'true'); });
   doc.addEventListener('click', function (e) { if (dock.getAttribute('data-open') === 'true' && !dock.contains(e.target)) dockSet(false); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') dockSet(false); });
   doc.body.appendChild(dock);
   function dockRefresh() { dock.innerHTML = dockHTML(); dockSet(false); }
-  addEventListener('scroll', function () { dock.classList.toggle('show', scrollY > innerHeight * 0.35 || (current && current.name !== 'home')); }, { passive: true });
 
   /* ---------- 7. motion ---------- */
   var io = ('IntersectionObserver' in window) && !RM ? new IntersectionObserver(function (es) {
