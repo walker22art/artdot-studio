@@ -89,10 +89,11 @@
     ['I have a space already. Could you take a look?', 'มีพื้นที่แล้ว อยากให้ช่วยดูก่อน'],
     ['Just exploring for now, no plan or budget yet.', 'ยังไม่มีแบบหรืองบชัด แค่อยากปรึกษาก่อน']
   ];
-  function quickLinks(n) {
+  function quickLinks(n, home) {
     if (!C.line) return '';
     return '<div class="quick">' + QUICK.slice(0, n || QUICK.length).map(function (q, i) {
       var txt = LANG === 'th' ? q[1] : q[0];
+      if (home) txt = txt.replace('ออกแบบร้าน', 'ออกแบบบ้าน').replace('a restaurant design', 'a home design');
       return '<a class="qchip" data-q="' + i + '" href="' + esc(lineMsg(txt)) + '" target="_blank" rel="noopener">' + esc(txt) + '<span aria-hidden="true">↗</span></a>';
     }).join('') + '</div>';
   }
@@ -173,10 +174,8 @@
   /* art. signature: a frosted-glass plate over the left of a lead image, carrying the project credit */
   function frost(p, o) {
     o = o || {};
-    var rows = [['Type', pf(p, 'type')], ['Location', p.place ? t(p.place) : ''], ['Studio', 'art.']].filter(function (r) { return r[1]; });
-    return '<div class="frost" aria-hidden="true"><div class="fr-top">' + (o.kicker ? '<p class="fr-k">' + esc(o.kicker) + '</p>' : '') + '<p class="fr-n">' + esc(p.name) + '</p></div>' +
-      '<dl class="fr-d">' + rows.map(function (r) { return '<div><dt>' + T(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<p class="fr-y">' + esc(p.year || code(p)) + '</p></div>';
+    var meta = [pf(p, 'type'), p.place ? t(p.place) : '', p.year || code(p)].filter(Boolean).join(' · ');
+    return '<div class="frost" aria-hidden="true">' + (o.kicker ? '<p class="fr-k">' + esc(o.kicker) + '</p>' : '') + '<p class="fr-n">' + esc(p.name) + '</p><p class="fr-m">' + esc(meta) + '</p></div>';
   }
 
   /* ---------- 4. chrome ---------- */
@@ -744,7 +743,7 @@
         '<div class="st-head"><h1 class="display focus-in">' + esc(l(d.h1)) + '</h1><p class="lede muted rv">' + esc(l(d.lede)) + '</p></div>' +
         '<div class="ld-cta rv">' + main1 + (d.est ? '<a class="btn ghost" href="#" data-go="est">' + esc(l(['Not sure of budget? Estimate it', 'ยังไม่รู้งบ? ลองประเมิน'])) + '</a>' : '<a class="lk meta" href="#/work">' + esc(l(d.cta2)) + ' →</a>') + '</div>' +
         '<p class="assure-s meta rv">' + esc(l(['Free consultation · no obligation · reply within one working day', 'ปรึกษาฟรี · ไม่มีข้อผูกมัด · ตอบภายใน 1 วันทำการ'])) + '</p>' +
-        (hasL ? '<div class="ld-ask rv"><p class="ld-ask-h">' + esc(l(['Talk directly to the designer. No drawings or budget needed, ask anything.', 'คุยกับนักออกแบบโดยตรง ไม่ต้องมีแบบ ไม่ต้องรู้งบ ถามอะไรก็ได้'])) + '</p><p class="meta">' + esc(l(['Or tap a question to send it now', 'หรือแตะคำถามด้านล่าง ส่งได้ทันที'])) + '</p>' + quickLinks(3) + '</div>' : '') +
+        (hasL ? '<div class="ld-ask rv"><p class="ld-ask-h">' + esc(l(['Talk directly to the designer. No drawings or budget needed, ask anything.', 'คุยกับนักออกแบบโดยตรง ไม่ต้องมีแบบ ไม่ต้องรู้งบ ถามอะไรก็ได้'])) + '</p><p class="meta">' + esc(l(['Or tap a question to send it now', 'หรือแตะคำถามด้านล่าง ส่งได้ทันที'])) + '</p>' + quickLinks(3, k === 'home') + '</div>' : '') +
         '</section>' +
       '<figure class="wrap"><div class="frost-host">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + frost(hp, { kicker: l(['Selected work', 'ผลงาน']) }) + '</div><figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
       (d.est ? '<section class="prac wrap">' + bar(nn(++N), l(['Budget control in three steps', 'คุมงบ 3 ขั้น'])) + rows(LBUDGET.map(pair)) + '</section>' +
