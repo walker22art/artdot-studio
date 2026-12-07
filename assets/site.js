@@ -191,7 +191,7 @@
     menu.innerHTML = '<nav aria-label="' + T('Menu') + '"><ol>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + T(n[1]) + '</a></li>'; }).join('') + '</ol></nav>' +
       '<div class="menu-ft meta"><div><a href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a><br>' + T('Bangkok') + socialLinks('social') + '</div>' + langBtn() + '</div>';
     ft.innerHTML = '<div class="wrap"><div class="ft-top">' +
-      '<div><h2 class="meta" style="text-transform:none">art.</h2><p class="ft-desc">' + T('Space Directors & Artologists. Architecture and interiors, Bangkok.') + '</p></div>' +
+      '<div><h2 class="meta" style="text-transform:none">art.</h2><p class="ft-desc">' + T('Interior design for restaurants, cafés and homes. Bangkok.') + '</p></div>' +
       '<div><h2 class="meta">' + T('Enquiries') + '</h2><a class="mail lk" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a>' +
         (C.phone ? '<p><a class="mail" href="tel:' + esc(C.phone.replace(/[^+\d]/g, '')) + '">' + esc(C.phone) + '</a></p>' : '') +
         (C.line && C.lineUrl ? '<p><a class="mail lk" href="' + esc(C.lineUrl) + '" target="_blank" rel="noopener">' + T('Add us on LINE') + ' →</a></p>' : '') + socialLinks('social meta') + '</div>' +
@@ -346,7 +346,7 @@
         '<div class="hero-frame hero3-frame"><div class="hero-slides">' + heroSlide(start, true) + '</div>' +
         '<a class="hero-link" href="' + href(L) + '" aria-label="' + T('View project') + ': ' + esc(L.name) + '"></a>' +
         '<div class="hero3-in"><h1 class="display hero3-h focus-in">' + T('The Art of Unseen Spaces.') + '</h1>' +
-        '<p class="hero3-th">' + T('Space, light and shadow, directed into art you can feel.') + '</p></div>' +
+        '<p class="hero3-th">' + T('Interior design for restaurants, cafés and homes.') + '</p></div>' +
         '<div class="hero3-foot meta"><a class="hero-tag" href="' + href(L) + '"><span data-hcode>' + code(L) + '</span>&nbsp;&nbsp;<span data-hname>' + esc(L.name) + '</span></a>' +
         '<span class="hero3-cue" aria-hidden="true">' + braille('', true) + '<span>' + T('Scroll') + '</span></span>' +
         '<span class="hero-ctrl"><span data-hn>' + nn(start + 1) + ' / ' + nn(S.length) + '</span><button type="button" data-hpause aria-pressed="false">' + T('Pause') + '</button></span></div>' +
@@ -507,7 +507,7 @@
     var capt = function (key) { var p = own(key); return '<figcaption class="meta"><b>' + code(p) + '</b><span>' + esc(p.name) + '</span></figcaption>'; };
     var prin = [['Structure before style.', 'Every room starts on a grid. Chaos is allowed only inside it.'], ['Shadow first.', 'Darkness is a material. We reveal only what should be seen.'], ['Atmosphere over image.', 'A room is felt as a whole: air, light, sound and texture.'], ['Design the void.', 'Empty space is drawn as carefully as matter.'], ['Honest materials.', 'Raw, aged and imperfect, shown as they are. No faux finishes.'], ['Atmosphere must work.', 'Every decision answers to how the place is used.']];
     return '<section class="top wrap">' + bar('—', 'Studio', '<span class="muted">' + T('Bangkok') + '</span>') +
-        '<div class="st-head"><h1 class="display">' + T('Space Directors, not decorators.') + '</h1>' +
+        '<div class="st-head"><h1 class="display">' + T('Designed to be used, not just admired.') + '</h1>' +
         '<p class="lede muted rv">' + T('art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.') + '</p></div></section>' +
       '<figure class="wrap">' + ph(own(a), a, { cls: 'rvi st-lead', sizes: '(max-width:1440px) 90vw, 1280px' }) + capt(a) + '</figure>' +
 
@@ -680,7 +680,7 @@
   ];
   var LTRUST = [
     ['A design studio, not a builder', 'สตูดิโอออกแบบ ไม่ใช่ผู้รับเหมา', 'We design and check. Construction is done by contractors, which keeps our advice independent.', 'เราออกแบบและตรวจงาน การก่อสร้างเป็นของผู้รับเหมา คำแนะนำของเราจึงเป็นกลาง'],
-    ['You talk to the designer', 'คุณคุยกับผู้ออกแบบโดยตรง', 'The studio is led by its art director, who is on every project from first call to handover.', 'สตูดิโอนำโดยอาร์ตไดเรกเตอร์ ที่ดูแลทุกโปรเจกต์ ตั้งแต่โทรคุยครั้งแรกจนส่งมอบ'],
+    ['You talk to the designer', 'คุณคุยกับผู้ออกแบบโดยตรง', 'The designer who leads the studio works on every project, from the first call to handover.', 'นักออกแบบผู้ก่อตั้งสตูดิโอดูแลทุกโปรเจกต์เอง ตั้งแต่โทรคุยครั้งแรกจนส่งมอบ'],
     ['No numbers we have not checked', 'ไม่ให้ตัวเลขที่ยังไม่ได้ตรวจ', 'Prices and dates are given after the site visit, in writing, never guessed on the first call.', 'ราคาและกำหนดการแจ้งหลังดูหน้างาน เป็นลายลักษณ์อักษร ไม่เดาตั้งแต่สายแรก']
   ];
   var LBUDGET = [
@@ -777,7 +777,7 @@
 
   /* ---------- 6. router ---------- */
   var LEGACY = { index: '', about: 'studio', studio: 'studio', work: 'work', contact: 'contact', privacy: 'privacy' };
-  var DESC = 'art. is a Bangkok architecture and interior design studio. Space Directors & Artologists: restaurants, bars, cafés and private residences.';
+  var DESC = 'art. is an interior design studio in Bangkok: restaurants, bars, cafés and private residences.';
   function route() {
     var h = cur();
     if (h in LEGACY) h = LEGACY[h]; else if (/^p-/.test(h)) h = 'work/' + h.slice(2);
@@ -813,7 +813,7 @@
     doc.body.dataset.page = r.name;
     root.lang = LANG;
     main.innerHTML = r.html();
-    doc.title = r.title ? t(r.title) + ' — art.' : 'art. — Space Directors & Artologists';
+    doc.title = r.title ? t(r.title) + ' — art.' : 'art. — Interior design studio, Bangkok';
     setMeta('meta[name="description"]', r.desc); setMeta('meta[property="og:title"]', doc.title); setMeta('meta[property="og:description"]', r.desc);
     fixLinks(doc.body);
     if (PATH) { var u = location.origin + location.pathname; setMeta('meta[property="og:url"]', u); var cl = doc.querySelector('link[rel="canonical"]'); if (cl) cl.href = u; }
