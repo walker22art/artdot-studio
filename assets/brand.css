@@ -485,3 +485,30 @@ html[lang^=th] .btn{font-family:var(--sans,inherit); font-size:15px; letter-spac
 .ld-ask .quick{display:grid; gap:8px}
 .ld-ask .qchip{font-size:15px; padding:13px 16px}
 .ld-ask{margin-bottom:clamp(32px,5vw,56px)}
+
+/* 27. art. signature — frosted-glass credit plate over the left of a lead image */
+.frost-host, .p-hero-wrap .zoom{position:relative; display:block; overflow:hidden}
+.frost{position:absolute; z-index:2; top:0; bottom:0; left:0; width:clamp(240px,36%,520px);
+  display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+  padding:clamp(20px,3.2vw,48px) clamp(18px,2.6vw,40px);
+  background:rgba(244,245,246,.42); color:#121212; text-align:left; pointer-events:none;
+  -webkit-backdrop-filter:blur(26px) saturate(.85) brightness(1.08); backdrop-filter:blur(26px) saturate(.85) brightness(1.08)}
+.frost::before{content:""; position:absolute; inset:0; opacity:.42; mix-blend-mode:multiply; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.frost > *{position:relative}
+.fr-top{margin-top:clamp(8px,6vh,80px)}
+.fr-k{margin:0 0 10px; font:500 11px/1.4 var(--mono,monospace); letter-spacing:.08em; text-transform:uppercase; opacity:.7}
+.fr-n{margin:0; font-size:clamp(18px,1.8vw,26px); line-height:1.25; font-weight:400}
+.fr-d{margin:0; display:grid; gap:14px}
+.fr-d dt{font-size:13px; font-weight:600; margin:0}
+.fr-d dd{margin:2px 0 0; font-size:13px; line-height:1.4}
+.fr-y{margin:0; align-self:flex-end; font-size:clamp(26px,3vw,44px); line-height:1.05; font-weight:300; letter-spacing:.01em}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .frost{background:rgba(244,245,246,.88)} }
+@media (max-width:820px){
+  .frost{width:52%; gap:12px; padding:16px 14px}
+  .fr-top{margin-top:0}
+  .fr-n{font-size:16px}
+  .fr-d{gap:8px} .fr-d dt, .fr-d dd{font-size:11px}
+  .fr-d div:nth-child(n+3){display:none}
+  .fr-y{font-size:22px}
+}

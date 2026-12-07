@@ -170,6 +170,15 @@
       pic(key, { sizes: o.sizes, eager: o.eager, alt: o.alt != null ? o.alt : alt(p, key), pos: o.pos || info(p, key).pos }) + '</span>';
   }
 
+  /* art. signature: a frosted-glass plate over the left of a lead image, carrying the project credit */
+  function frost(p, o) {
+    o = o || {};
+    var rows = [['Type', pf(p, 'type')], ['Location', p.place ? t(p.place) : ''], ['Studio', 'art.']].filter(function (r) { return r[1]; });
+    return '<div class="frost" aria-hidden="true"><div class="fr-top">' + (o.kicker ? '<p class="fr-k">' + esc(o.kicker) + '</p>' : '') + '<p class="fr-n">' + esc(p.name) + '</p></div>' +
+      '<dl class="fr-d">' + rows.map(function (r) { return '<div><dt>' + T(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<p class="fr-y">' + esc(p.year || code(p)) + '</p></div>';
+  }
+
   /* ---------- 4. chrome ---------- */
   var NAV = [['#/', 'Index'], ['#/work', 'Projects'], ['#/studio', 'Studio'], ['#/contact', 'Contact']];
   function langBtn() {
@@ -442,7 +451,7 @@
     var facts = [['Type', pf(p, 'type')], ['Status', t(STATUS[p.status])], ['Location', p.place ? t(p.place) : ''], ['Year', p.year, 1], ['Images', t(p.imagery === 'photo' ? 'Photography' : 'Visualisation')]]
       .filter(function (f) { return f[1]; }).map(function (f) { return '<div><dt class="meta">' + T(f[0]) + '</dt><dd' + (f[2] ? ' class="num"' : '') + '>' + esc(f[1]) + '</dd></div>'; }).join('');
     var heroBtn = function (cls, sizes) {
-      return '<button class="zoom" type="button" data-lb="0" aria-label="' + T('Enlarge image') + ': ' + esc(info(p, hero).cap || p.name) + '">' + ph(p, hero, { cls: cls, eager: true, sizes: sizes, natural: tall }) + '</button>';
+      return '<button class="zoom" type="button" data-lb="0" aria-label="' + T('Enlarge image') + ': ' + esc(info(p, hero).cap || p.name) + '">' + ph(p, hero, { cls: cls, eager: true, sizes: sizes, natural: tall }) + frost(p) + '</button>';
     };
     var top = '<div class="bar meta"><a href="#/work">← ' + T('Projects') + '</a><span class="muted">' + nn(p.n) + ' / ' + nn(P.length) + '</span></div>';
     var head = '<div class="wrap">' + top + '<header class="p-title"><span class="ghost-t" aria-hidden="true">' + esc(p.name) + '</span><div><span class="meta p-code">' + code(p) + ' // ' + esc(pf(p, 'type')) + '</span><h1 class="display">' + esc(p.name) + '</h1></div><p class="lede">' + esc(pf(p, 'line')) + '</p></header></div>' +
@@ -737,7 +746,7 @@
         '<p class="assure-s meta rv">' + esc(l(['Free consultation · no obligation · reply within one working day', 'ปรึกษาฟรี · ไม่มีข้อผูกมัด · ตอบภายใน 1 วันทำการ'])) + '</p>' +
         (hasL ? '<div class="ld-ask rv"><p class="ld-ask-h">' + esc(l(['Talk directly to the designer. No drawings or budget needed, ask anything.', 'คุยกับนักออกแบบโดยตรง ไม่ต้องมีแบบ ไม่ต้องรู้งบ ถามอะไรก็ได้'])) + '</p><p class="meta">' + esc(l(['Or tap a question to send it now', 'หรือแตะคำถามด้านล่าง ส่งได้ทันที'])) + '</p>' + quickLinks(3) + '</div>' : '') +
         '</section>' +
-      '<figure class="wrap">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + '<figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
+      '<figure class="wrap"><div class="frost-host">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + frost(hp, { kicker: l(['Selected work', 'ผลงาน']) }) + '</div><figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
       (d.est ? '<section class="prac wrap">' + bar(nn(++N), l(['Budget control in three steps', 'คุมงบ 3 ขั้น'])) + rows(LBUDGET.map(pair)) + '</section>' +
         '<section class="prac wrap">' + bar(nn(++N), l(['Every size of shop', 'รับทุกขนาดร้าน'])) + rows(LSIZE.map(pair)) + '</section>' + estBlock(l) : '') +
       '<section class="prac wrap">' + bar(nn(++N), l(d.why[0])) + rows(d.why[1].map(pair)) + '</section>' +
