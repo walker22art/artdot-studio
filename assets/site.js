@@ -353,7 +353,7 @@
         '<span class="hero-bar" aria-hidden="true"></span></div></section>' +
       '<section class="sel2 wrap"><div class="ed grid">' + H.selected.map(function (id, k) { return ecard(BY[id], k); }).join('') + '</div>' +
         '<a class="lk sel2-all meta" href="#/work">' + T('All projects') + ' (' + P.length + ') →</a></section>' +
-      '<section class="quiet dark wrap"><p class="h2" data-words>' + T('art. is a Bangkok studio for architecture and interiors. We direct a room the way a director stages a film.') + '</p>' +
+      '<section class="quiet dark wrap"><p class="h2" data-words>' + T('art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.') + '</p>' +
         '<a class="lk meta rv" href="#/studio">' + T('The studio') + ' →</a></section>' +
       '<section class="doors wrap"><a class="door rv" href="#/restaurant-design"><span class="meta">' + T('Restaurants, bars, cafés') + '</span><span class="h2">' + T('Restaurant design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a>' +
       '<a class="door rv" href="#/home-design"><span class="meta">' + T('Private homes') + '</span><span class="h2">' + T('Home design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a></section>' + invite();
@@ -508,7 +508,7 @@
     var prin = [['Structure before style.', 'Every room starts on a grid. Chaos is allowed only inside it.'], ['Shadow first.', 'Darkness is a material. We reveal only what should be seen.'], ['Atmosphere over image.', 'A room is felt as a whole: air, light, sound and texture.'], ['Design the void.', 'Empty space is drawn as carefully as matter.'], ['Honest materials.', 'Raw, aged and imperfect, shown as they are. No faux finishes.'], ['Atmosphere must work.', 'Every decision answers to how the place is used.']];
     return '<section class="top wrap">' + bar('—', 'Studio', '<span class="muted">' + T('Bangkok') + '</span>') +
         '<div class="st-head"><h1 class="display">' + T('Space Directors, not decorators.') + '</h1>' +
-        '<p class="lede muted rv">' + T('art. is a Bangkok studio for architecture and interiors. We direct a room the way a director stages a film.') + '</p></div></section>' +
+        '<p class="lede muted rv">' + T('art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.') + '</p></div></section>' +
       '<figure class="wrap">' + ph(own(a), a, { cls: 'rvi st-lead', sizes: '(max-width:1440px) 90vw, 1280px' }) + capt(a) + '</figure>' +
 
       '<section class="name-sec wrap">' + bar('01', 'Our name') + '<div class="cols2"><div class="mark rv">' + braille() + '</div>' +

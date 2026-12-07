@@ -200,7 +200,7 @@ window.SITE_TH = {
  "Tension": "ความขัดแย้ง",
  "Matter": "วัสดุ",
  "Space Directors, not decorators.": "เรากำกับพื้นที่ ไม่ใช่แค่ตกแต่ง",
- "art. is a Bangkok studio for architecture and interiors. We direct a room the way a director stages a film.": "art. คือสตูดิโอสถาปัตยกรรมและออกแบบภายในในกรุงเทพฯ เรากำกับพื้นที่เหมือนผู้กำกับกำกับภาพยนตร์",
+  "art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.": "art. ออกแบบร้านอาหาร คาเฟ่ และบ้านในกรุงเทพฯ ให้สวย ใช้งานง่าย และอยู่ในงบของคุณ",
  "Our mark is the word art in Braille, a word you read without looking. We reveal only what should be seen, and let the rest be felt.": "สัญลักษณ์ของเราคือคำว่า art ในอักษรเบรลล์ คำที่อ่านได้โดยไม่ต้องมอง เราเผยเฉพาะสิ่งที่ควรถูกเห็น และปล่อยให้ส่วนที่เหลือเป็นความรู้สึก",
  "art. is a design studio. We do not build. For construction and joinery, we introduce contractor partners in Thailand that we work with regularly.": "art. เป็นสตูดิโอออกแบบ เราไม่ได้รับก่อสร้างเอง สำหรับงานก่อสร้างและงานไม้ เราแนะนำผู้รับเหมาพาร์ตเนอร์ในประเทศไทยที่ร่วมงานกันเป็นประจำ",
  "A room is felt as a whole: air, light, sound and texture.": "เรารับรู้ห้องทั้งห้องพร้อมกัน ทั้งอากาศ แสง เสียง และผิวสัมผัส",
