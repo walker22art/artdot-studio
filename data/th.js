@@ -733,5 +733,8 @@ window.SITE_TH = {
  "Under 500k THB": "ต่ำกว่า 5 แสนบาท",
  "500k–1M THB": "5 แสน–1 ล้านบาท",
  "1–3M THB": "1–3 ล้านบาท",
- "Over 8M THB": "มากกว่า 8 ล้านบาท"
+ "Over 8M THB": "มากกว่า 8 ล้านบาท",
+ "Restaurants, cafés and homes.": "ร้านอาหาร คาเฟ่ และบ้าน",
+ "Interior design studio, Bangkok.": "สตูดิโอออกแบบภายใน กรุงเทพฯ",
+ "Get in touch": "ติดต่อเรา"
 };

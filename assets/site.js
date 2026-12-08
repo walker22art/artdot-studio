@@ -179,7 +179,7 @@
   }
 
   /* ---------- 4. chrome ---------- */
-  var NAV = [['#/', 'Index'], ['#/work', 'Projects'], ['#/restaurant-design?est=1', 'Budget estimate'], ['#/studio', 'Studio'], ['#/contact', 'Contact']];
+  var NAV = [['#/', 'Index'], ['#/work', 'Projects'], ['#/studio', 'Studio'], ['#/contact', 'Contact']];
   function langBtn() {
     return '<button class="lang meta" type="button" data-lang aria-label="' + (LANG === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย') + '"><span class="' + (LANG === 'en' ? 'on' : '') + '">EN</span><span aria-hidden="true">/</span><span class="' + (LANG === 'th' ? 'on' : '') + '">TH</span></button>';
   }
@@ -350,19 +350,19 @@
   function designer() {
     var th = LANG === 'th', ph0 = C.founderPhoto ? '<img src="' + esc(C.founderPhoto) + '" alt="' + esc(C.founderName || 'art.') + '" loading="lazy">' : '<span class="dz-ph" aria-hidden="true"></span>';
     return '<section class="dz wrap"><div class="dz-in rv"><div class="dz-img">' + ph0 + '</div><div class="dz-t">' +
-      '<p class="meta">' + (th ? 'คนที่คุณจะได้คุยด้วย' : 'Who you will talk to') + '</p>' +
+      '<p class="meta">' + (th ? 'สตูดิโอ' : 'The studio') + '</p>' +
       '<h2 class="h2">' + esc(C.founderName ? C.founderName + (th ? ' · นักออกแบบผู้ก่อตั้ง art.' : ' · founding designer of art.') : (th ? 'นักออกแบบผู้ก่อตั้ง art.' : 'The founding designer of art.')) + '</h2>' +
       '<p class="dz-q">' + esc(th ? '“ร้านที่ดีต้องสวย ขายได้ และอยู่ในงบที่เจ้าของสบายใจ”' : '“A good place should look beautiful, work hard, and stay within a budget its owner is comfortable with.”') + '</p>' +
-      '<p class="body muted">' + esc(th ? 'ทุกข้อความใน LINE ผมตอบเอง และดูแลงานของคุณเองตั้งแต่คุยครั้งแรกจนส่งมอบ ไม่ผ่านเซลส์ คุยกันตรงๆ แบบไม่มีข้อผูกมัด' : 'I answer every LINE message myself and look after your project from the first chat to handover. No sales team, no obligation, just a straight conversation.') + '</p>' +
-      lineCta() + '</div></div></section>';
+      '<p class="body muted">' + esc(th ? 'ผมดูแลทุกโปรเจกต์เอง ตั้งแต่คุยกันครั้งแรกจนส่งมอบ' : 'I look after every project myself, from the first conversation to handover.') + '</p>' +
+      '<a class="lk meta" href="#/contact">' + (th ? 'คุยกับเรา' : 'Get in touch') + ' →</a></div></div></section>';
   }
   function home() {
     var H = D.home, S = H.slides, start = Math.floor(Math.random() * Math.min(6, S.length)), s0 = S[start], L = BY[s0.id];
     return '<section class="hero3" data-hero data-start="' + start + '">' +
         '<div class="hero-frame hero3-frame"><div class="hero-slides">' + heroSlide(start, true) + '</div>' +
         '<a class="hero-link" href="' + href(L) + '" aria-label="' + T('View project') + ': ' + esc(L.name) + '"></a>' +
-        '<div class="hero3-in"><h1 class="display hero3-h hero3-h2 focus-in">' + T('Restaurants, cafés and homes, designed to your budget.') + '</h1>' +
-        '<div class="hero3-th"><p>' + T('Interior design studio in Bangkok. Free consultation, reply within one working day.') + '</p><div class="hero3-cta">' + lineCta() + '<a class="btn ghost" href="#/restaurant-design?est=1">' + T('Estimate your budget') + '</a></div></div></div>' +
+        '<div class="hero3-in"><h1 class="display hero3-h hero3-h2 focus-in">' + T('Restaurants, cafés and homes.') + '</h1>' +
+        '<p class="hero3-th">' + T('Interior design studio, Bangkok.') + '</p></div>' +
         '<div class="hero3-foot meta"><a class="hero-tag" href="' + href(L) + '"><span data-hcode>' + code(L) + '</span>&nbsp;&nbsp;<span data-hname>' + esc(L.name) + '</span></a>' +
         '<span class="hero3-cue" aria-hidden="true">' + braille('', true) + '<span>' + T('Scroll') + '</span></span>' +
         '<span class="hero-ctrl"><span data-hn>' + nn(start + 1) + ' / ' + nn(S.length) + '</span><button type="button" data-hpause aria-pressed="false">' + T('Pause') + '</button></span></div>' +
@@ -373,9 +373,7 @@
         '<a class="lk meta rv" href="#/studio">' + T('The studio') + ' →</a></section>' +
       '<section class="doors wrap"><a class="door rv" href="#/restaurant-design"><span class="meta">' + T('Restaurants, bars, cafés') + '</span><span class="h2">' + T('Restaurant design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a>' +
       '<a class="door rv" href="#/home-design"><span class="meta">' + T('Private homes') + '</span><span class="h2">' + T('Home design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a></section>' +
-      '<section class="prac wrap">' + bar('01', LANG === 'th' ? 'คุมงบ 3 ขั้น' : 'Budget control in three steps') + rows(LBUDGET.map(function (r) { return LANG === 'th' ? [r[1], r[3]] : [r[0], r[2]]; })) + '</section>' +
       designer() +
-      '<section class="faq wrap">' + bar('02', 'Questions', '') + '<div class="faq-l">' + HFAQ.map(function (q) { var a = LANG === 'th' ? [q[1], q[3]] : [q[0], q[2]]; return '<details class="rv"><summary class="h3">' + esc(a[0]) + '</summary><p class="body muted">' + esc(a[1]) + '</p></details>'; }).join('') + '</div></section>' +
       invite();
   }
   function lineCta(txt, label, cls) {
@@ -386,7 +384,7 @@
   function invite(num, line) {
     return '<section class="invite band"><div class="wrap">' + bar(num || '—', 'Contact', '<span class="muted">' + T('Bangkok') + '</span>') +
       '<div class="invite-in"><h2 class="display rv">' + T(line || 'Have a space in mind?') + '</h2>' +
-      '<div class="rv inv-acts">' + lineCta() + '<a class="btn ghost" href="#/contact">' + T('Fill in a short form') + '</a><a class="mail lk" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a></div></div></div></section>';
+      '<div class="rv inv-acts"><a class="btn" href="#/contact">' + T('Get in touch') + '<span aria-hidden="true">→</span></a><a class="mail lk" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a></div></div></div></section>';
   }
   /* --- projects index --- */
   var wk = { f: 'all', v: 'grid' };
@@ -509,7 +507,7 @@
       '<div class="story">' + (ten ? textBlock('Tension', ten) : '') + story + '</div>' +
       '<div class="chapter">' + braille('', true) + '</div>' +
       '<a class="p-next" href="' + href(next) + '"><div class="wrap p-next-in"><div><span class="meta">' + T('Next project') + ' // ' + code(next) + '</span><span class="display">' + esc(next.name) + '</span>' + go('View project') + '</div>' + ph(next, next.cover, { ratio: '3/2', cls: 'bw', sizes: '(max-width:820px) 92vw, 40vw' }) + '</div></a>' +
-      '<section class="p-cta wrap"><h2 class="h2">' + T('Want a place like this?') + '</h2><p class="lede">' + T('Free consultation, no obligation. No drawings or budget needed yet. We reply within one working day.') + '</p>' + lineCta((LANG === 'th' ? 'สวัสดีครับ/ค่ะ เห็นงาน ' : 'Hello, I saw ') + p.name + (LANG === 'th' ? ' บนเว็บ อยากได้แบบนี้ ขอปรึกษาหน่อยครับ/ค่ะ' : ' on your website and would like something like it.')) + '</section>' +
+      '<section class="p-cta wrap"><h2 class="h2">' + T('Have a space in mind?') + '</h2><p class="lede">' + T('Tell us the site, the idea and the timing. We reply within one working day.') + '</p><a class="lk meta" href="#/contact">' + T('Get in touch') + ' →</a></section>' +
       '<div class="wrap"><div class="p-foot meta"><a href="#/work">← ' + T('Projects') + '</a><a href="#/contact">' + T('Start a project') + ' →</a></div></div></article>';
   }
   function initProject() {
@@ -768,9 +766,8 @@
     var alt1 = thL ? '<a class="btn ghost" href="' + ctaHref + '">กรอกฟอร์ม</a>' : (hasL ? '<a class="btn ghost" href="' + esc(C.lineUrl) + '" target="_blank" rel="noopener">LINE ' + esc(C.line) + '</a>' : '');
     return '<section class="top wrap">' + bar('—', l(d.bar), '<span class="muted">' + T('Bangkok') + '</span>') +
         '<div class="st-head"><h1 class="display focus-in">' + esc(l(d.h1)) + '</h1><p class="lede muted rv">' + esc(l(d.lede)) + '</p></div>' +
-        '<div class="ld-cta rv">' + main1 + (d.est ? '<a class="btn ghost" href="#" data-go="est">' + esc(l(['Not sure of budget? Estimate it', 'ยังไม่รู้งบ? ลองประเมิน'])) + '</a>' : '<a class="lk meta" href="#/work">' + esc(l(d.cta2)) + ' →</a>') + '</div>' +
+        '<div class="ld-cta rv">' + main1 + (d.est ? '<a class="lk meta ld-est" href="#" data-go="est">' + esc(l(['Not sure of budget? Estimate it', 'ยังไม่รู้งบ? ลองประเมิน'])) + ' →</a>' : '<a class="lk meta" href="#/work">' + esc(l(d.cta2)) + ' →</a>') + '</div>' +
         '<p class="assure-s meta rv">' + esc(l(['Free consultation · no obligation · reply within one working day', 'ปรึกษาฟรี · ไม่มีข้อผูกมัด · ตอบภายใน 1 วันทำการ'])) + '</p>' +
-        (hasL ? '<div class="ld-ask rv"><p class="ld-ask-h">' + esc(l(['Talk directly to the designer. No drawings or budget needed, ask anything.', 'คุยกับนักออกแบบโดยตรง ไม่ต้องมีแบบ ไม่ต้องรู้งบ ถามอะไรก็ได้'])) + '</p><p class="meta">' + esc(l(['Or tap a question to send it now', 'หรือแตะคำถามด้านล่าง ส่งได้ทันที'])) + '</p>' + quickLinks(3, k === 'home') + '</div>' : '') +
         '</section>' +
       '<figure class="wrap"><div class="frost-host">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + frost(hp, { kicker: l(['Selected work', 'ผลงาน']) }) + '</div><figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
       (d.est ? '<section class="prac wrap">' + bar(nn(++N), l(['Budget control in three steps', 'คุมงบ 3 ขั้น'])) + rows(LBUDGET.map(pair)) + '</section>' +
@@ -907,7 +904,7 @@
   function dockHTML() {
     var th = LANG === 'th';
     if (!C.line) return '';
-    return '<a class="dock-b dock-line" href="' + esc(lineMsg(th ? 'สวัสดีครับ/ค่ะ สนใจปรึกษาออกแบบ (ปรึกษาฟรี)' : 'Hello, I would like a free design consultation.')) + '" target="_blank" rel="noopener" data-track="float_line">' + LINE_SVG + '<span>' + (th ? 'ทัก LINE ปรึกษาฟรี' : 'Chat on LINE') + '</span></a>';
+    return '<a class="dock-b dock-line" href="' + esc(lineMsg(th ? 'สวัสดีครับ/ค่ะ สนใจปรึกษาออกแบบ (ปรึกษาฟรี)' : 'Hello, I would like a free design consultation.')) + '" target="_blank" rel="noopener" data-track="float_line">' + LINE_SVG + '<span>LINE</span></a>';
   }
   function dockSet(o) { dock.setAttribute('data-open', String(o)); var b = dock.querySelector('.dock-b'); if (b) b.setAttribute('aria-expanded', String(o)); if (o) track('dock_open', { page_path: location.pathname }); }
   doc.addEventListener('click', function (e) { if (dock.getAttribute('data-open') === 'true' && !dock.contains(e.target)) dockSet(false); });
