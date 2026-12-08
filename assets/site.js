@@ -352,7 +352,8 @@
     return '<section class="dz wrap"><div class="dz-in rv"><div class="dz-img">' + ph0 + '</div><div class="dz-t">' +
       '<p class="meta">' + (th ? 'คนที่คุณจะได้คุยด้วย' : 'Who you will talk to') + '</p>' +
       '<h2 class="h2">' + esc(C.founderName ? C.founderName + (th ? ' · นักออกแบบผู้ก่อตั้ง art.' : ' · founding designer of art.') : (th ? 'นักออกแบบผู้ก่อตั้ง art.' : 'The founding designer of art.')) + '</h2>' +
-      '<p class="body muted">' + esc(th ? 'ทุกข้อความใน LINE ผมตอบเอง และดูแลงานของคุณเองตั้งแต่คุยครั้งแรกจนส่งมอบ ไม่ผ่านเซลส์' : 'I answer every LINE message myself and look after your project from the first chat to handover. No sales team in between.') + '</p>' +
+      '<p class="dz-q">' + esc(th ? '“ร้านที่ดีต้องสวย ขายได้ และอยู่ในงบที่เจ้าของสบายใจ”' : '“A good place should look beautiful, work hard, and stay within a budget its owner is comfortable with.”') + '</p>' +
+      '<p class="body muted">' + esc(th ? 'ทุกข้อความใน LINE ผมตอบเอง และดูแลงานของคุณเองตั้งแต่คุยครั้งแรกจนส่งมอบ ไม่ผ่านเซลส์ คุยกันตรงๆ แบบไม่มีข้อผูกมัด' : 'I answer every LINE message myself and look after your project from the first chat to handover. No sales team, no obligation, just a straight conversation.') + '</p>' +
       lineCta() + '</div></div></section>';
   }
   function home() {
