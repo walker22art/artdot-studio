@@ -179,7 +179,7 @@
   }
 
   /* ---------- 4. chrome ---------- */
-  var NAV = [['#/', 'Index'], ['#/work', 'Projects'], ['#/studio', 'Studio'], ['#/contact', 'Contact']];
+  var NAV = [['#/', 'Index'], ['#/work', 'Projects'], ['#/restaurant-design?est=1', 'Budget estimate'], ['#/studio', 'Studio'], ['#/contact', 'Contact']];
   function langBtn() {
     return '<button class="lang meta" type="button" data-lang aria-label="' + (LANG === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย') + '"><span class="' + (LANG === 'en' ? 'on' : '') + '">EN</span><span aria-hidden="true">/</span><span class="' + (LANG === 'th' ? 'on' : '') + '">TH</span></button>';
   }
@@ -339,13 +339,29 @@
       ph(p, p.cover, { ratio: e[1], cls: 'rvi bw', sizes: '(max-width:820px) 92vw, 50vw' }) +
       '<span class="ec-line"><span class="ec-name">' + esc(p.name) + '</span><span class="meta">' + code(p) + '</span></span></a>';
   }
+  var HFAQ = [
+    ['Is the consultation really free?', 'ปรึกษาฟรีจริงไหม', 'Yes. We listen to your idea and see whether we are a good fit. No fee, and no need to decide on the spot.', 'จริง เราฟังไอเดียของคุณและดูว่าเหมาะกันไหม ไม่มีค่าใช้จ่าย และไม่ต้องตัดสินใจทันที'],
+    ['Is my place too small?', 'ร้านเล็กหรือบ้านเล็ก รับไหม', 'No. We take kiosks and small cafés as seriously as full restaurants and houses.', 'รับ เราให้ความสำคัญกับคีออสก์ คาเฟ่เล็ก และบ้านขนาดเล็ก เท่ากับงานใหญ่'],
+    ['I do not know my budget yet.', 'ยังไม่รู้งบ เริ่มยังไง', 'Try the budget estimate for a first range, then we refine it with you from the size, the site and the level of finish.', 'ลองใช้ตัวประเมินงบดูช่วงคร่าวๆ ก่อน แล้วเราช่วยปรับให้ชัดจากขนาด สภาพพื้นที่ และระดับงาน'],
+    ['Do you build as well?', 'รับก่อสร้างด้วยไหม', 'We are a design studio. For construction we help you compare quotes from contractors, so you can choose with clear prices.', 'เราเป็นสตูดิโอออกแบบ งานก่อสร้างเราช่วยเทียบใบเสนอราคาผู้รับเหมาให้ คุณเลือกได้จากราคาที่ชัดเจน'],
+    ['What should I send first?', 'ต้องเตรียมอะไรมาบ้าง', 'A few photos of the space, its rough size, and your budget if you know it. That is enough to start.', 'รูปพื้นที่ไม่กี่รูป ขนาดคร่าวๆ และงบถ้ามี แค่นี้ก็เริ่มคุยได้']
+  ];
+  /* the person behind the studio. Photo and name are placeholders until set in data/content.js (config.founderPhoto, config.founderName) */
+  function designer() {
+    var th = LANG === 'th', ph0 = C.founderPhoto ? '<img src="' + esc(C.founderPhoto) + '" alt="' + esc(C.founderName || 'art.') + '" loading="lazy">' : '<span class="dz-ph" aria-hidden="true"></span>';
+    return '<section class="dz wrap"><div class="dz-in rv"><div class="dz-img">' + ph0 + '</div><div class="dz-t">' +
+      '<p class="meta">' + (th ? 'คนที่คุณจะได้คุยด้วย' : 'Who you will talk to') + '</p>' +
+      '<h2 class="h2">' + esc(C.founderName ? C.founderName + (th ? ' · นักออกแบบผู้ก่อตั้ง art.' : ' · founding designer of art.') : (th ? 'นักออกแบบผู้ก่อตั้ง art.' : 'The founding designer of art.')) + '</h2>' +
+      '<p class="body muted">' + esc(th ? 'ทุกข้อความใน LINE ผมตอบเอง และดูแลงานของคุณเองตั้งแต่คุยครั้งแรกจนส่งมอบ ไม่ผ่านเซลส์' : 'I answer every LINE message myself and look after your project from the first chat to handover. No sales team in between.') + '</p>' +
+      lineCta() + '</div></div></section>';
+  }
   function home() {
     var H = D.home, S = H.slides, start = Math.floor(Math.random() * Math.min(6, S.length)), s0 = S[start], L = BY[s0.id];
     return '<section class="hero3" data-hero data-start="' + start + '">' +
         '<div class="hero-frame hero3-frame"><div class="hero-slides">' + heroSlide(start, true) + '</div>' +
         '<a class="hero-link" href="' + href(L) + '" aria-label="' + T('View project') + ': ' + esc(L.name) + '"></a>' +
-        '<div class="hero3-in"><h1 class="display hero3-h focus-in">' + T('The Art of Unseen Spaces.') + '</h1>' +
-        '<p class="hero3-th">' + T('Interior design for restaurants, cafés and homes.') + '</p></div>' +
+        '<div class="hero3-in"><h1 class="display hero3-h hero3-h2 focus-in">' + T('Restaurants, cafés and homes, designed to your budget.') + '</h1>' +
+        '<div class="hero3-th"><p>' + T('Interior design studio in Bangkok. Free consultation, reply within one working day.') + '</p><div class="hero3-cta">' + lineCta() + '<a class="btn ghost" href="#/restaurant-design?est=1">' + T('Estimate your budget') + '</a></div></div></div>' +
         '<div class="hero3-foot meta"><a class="hero-tag" href="' + href(L) + '"><span data-hcode>' + code(L) + '</span>&nbsp;&nbsp;<span data-hname>' + esc(L.name) + '</span></a>' +
         '<span class="hero3-cue" aria-hidden="true">' + braille('', true) + '<span>' + T('Scroll') + '</span></span>' +
         '<span class="hero-ctrl"><span data-hn>' + nn(start + 1) + ' / ' + nn(S.length) + '</span><button type="button" data-hpause aria-pressed="false">' + T('Pause') + '</button></span></div>' +
@@ -355,12 +371,21 @@
       '<section class="quiet dark wrap"><p class="h2" data-words>' + T('art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.') + '</p>' +
         '<a class="lk meta rv" href="#/studio">' + T('The studio') + ' →</a></section>' +
       '<section class="doors wrap"><a class="door rv" href="#/restaurant-design"><span class="meta">' + T('Restaurants, bars, cafés') + '</span><span class="h2">' + T('Restaurant design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a>' +
-      '<a class="door rv" href="#/home-design"><span class="meta">' + T('Private homes') + '</span><span class="h2">' + T('Home design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a></section>' + invite();
+      '<a class="door rv" href="#/home-design"><span class="meta">' + T('Private homes') + '</span><span class="h2">' + T('Home design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a></section>' +
+      '<section class="prac wrap">' + bar('01', LANG === 'th' ? 'คุมงบ 3 ขั้น' : 'Budget control in three steps') + rows(LBUDGET.map(function (r) { return LANG === 'th' ? [r[1], r[3]] : [r[0], r[2]]; })) + '</section>' +
+      designer() +
+      '<section class="faq wrap">' + bar('02', 'Questions', '') + '<div class="faq-l">' + HFAQ.map(function (q) { var a = LANG === 'th' ? [q[1], q[3]] : [q[0], q[2]]; return '<details class="rv"><summary class="h3">' + esc(a[0]) + '</summary><p class="body muted">' + esc(a[1]) + '</p></details>'; }).join('') + '</div></section>' +
+      invite();
+  }
+  function lineCta(txt, label, cls) {
+    var th = LANG === 'th';
+    if (!C.line) return '<a class="btn' + (cls ? ' ' + cls : '') + '" href="#/contact">' + T('Start a project') + '<span aria-hidden="true">→</span></a>';
+    return '<a class="btn' + (cls ? ' ' + cls : '') + '" href="' + esc(lineMsg(txt || (th ? 'สวัสดีครับ/ค่ะ สนใจปรึกษาออกแบบ (ปรึกษาฟรี)' : 'Hello, I would like a free design consultation.'))) + '" target="_blank" rel="noopener" data-track="cta_line">' + (label || (th ? 'ทัก LINE ปรึกษาฟรี' : 'Free consultation on LINE')) + '<span aria-hidden="true">→</span></a>';
   }
   function invite(num, line) {
     return '<section class="invite band"><div class="wrap">' + bar(num || '—', 'Contact', '<span class="muted">' + T('Bangkok') + '</span>') +
       '<div class="invite-in"><h2 class="display rv">' + T(line || 'Have a space in mind?') + '</h2>' +
-      '<div class="rv"><a class="btn" href="#/contact">' + T('Start a project') + '<span aria-hidden="true">→</span></a><a class="mail lk" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a></div></div></div></section>';
+      '<div class="rv inv-acts">' + lineCta() + '<a class="btn ghost" href="#/contact">' + T('Fill in a short form') + '</a><a class="mail lk" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a></div></div></div></section>';
   }
   /* --- projects index --- */
   var wk = { f: 'all', v: 'grid' };
@@ -483,7 +508,7 @@
       '<div class="story">' + (ten ? textBlock('Tension', ten) : '') + story + '</div>' +
       '<div class="chapter">' + braille('', true) + '</div>' +
       '<a class="p-next" href="' + href(next) + '"><div class="wrap p-next-in"><div><span class="meta">' + T('Next project') + ' // ' + code(next) + '</span><span class="display">' + esc(next.name) + '</span>' + go('View project') + '</div>' + ph(next, next.cover, { ratio: '3/2', cls: 'bw', sizes: '(max-width:820px) 92vw, 40vw' }) + '</div></a>' +
-      '<section class="p-cta wrap"><h2 class="h2">' + T('Have a space in mind?') + '</h2><p class="lede">' + T('Tell us the site, the idea and the timing. We reply within one working day.') + '</p><a class="btn" href="#/contact">' + T('Start a project') + '<span aria-hidden="true">→</span></a></section>' +
+      '<section class="p-cta wrap"><h2 class="h2">' + T('Want a place like this?') + '</h2><p class="lede">' + T('Free consultation, no obligation. No drawings or budget needed yet. We reply within one working day.') + '</p>' + lineCta((LANG === 'th' ? 'สวัสดีครับ/ค่ะ เห็นงาน ' : 'Hello, I saw ') + p.name + (LANG === 'th' ? ' บนเว็บ อยากได้แบบนี้ ขอปรึกษาหน่อยครับ/ค่ะ' : ' on your website and would like something like it.')) + '</section>' +
       '<div class="wrap"><div class="p-foot meta"><a href="#/work">← ' + T('Projects') + '</a><a href="#/contact">' + T('Start a project') + ' →</a></div></div></article>';
   }
   function initProject() {
@@ -504,7 +529,7 @@
     var S = D.studioImages, a = S.lead, f = C.founder || {};
     var own = function (key) { return P.filter(function (p) { return p.images && p.images[key]; })[0] || P[0]; };
     var capt = function (key) { var p = own(key); return '<figcaption class="meta"><b>' + code(p) + '</b><span>' + esc(p.name) + '</span></figcaption>'; };
-    var prin = [['Structure before style.', 'Every room starts on a grid. Chaos is allowed only inside it.'], ['Shadow first.', 'Darkness is a material. We reveal only what should be seen.'], ['Atmosphere over image.', 'A room is felt as a whole: air, light, sound and texture.'], ['Design the void.', 'Empty space is drawn as carefully as matter.'], ['Honest materials.', 'Raw, aged and imperfect, shown as they are. No faux finishes.'], ['Atmosphere must work.', 'Every decision answers to how the place is used.']];
+    var prin = [['Plan first, then style.', 'Seating, kitchen flow and storage are worked out before anything is decorated, so the place runs smoothly.'], ['Looks right day and night.', 'Lighting is planned for every hour you are open, not only for photos.'], ['A place people remember.', 'One idea carried through the whole room, so guests recognise it and come back.'], ['Room to breathe.', 'We leave space where it helps, so the room never feels cramped.'], ['Materials that last.', 'Real materials chosen to age well and stay easy to clean.'], ['Built around how you use it.', 'Every decision answers to how your staff and guests actually move.']];
     return '<section class="top wrap">' + bar('—', 'Studio', '<span class="muted">' + T('Bangkok') + '</span>') +
         '<div class="st-head"><h1 class="display">' + T('Designed to be used, not just admired.') + '</h1>' +
         '<p class="lede muted rv">' + T('art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.') + '</p></div></section>' +
@@ -518,7 +543,7 @@
 
       '<div class="wrap grid st-imgs"><figure>' + ph(own(S.second), S.second, { natural: true, sizes: '(max-width:820px) 82vw, 52vw' }) + capt(S.second) + '</figure><figure>' + ph(own(S.third), S.third, { natural: true, sizes: '(max-width:820px) 60vw, 30vw' }) + capt(S.third) + '</figure></div>' +
 
-      '<section class="prin band"><div class="wrap">' + bar('03', 'Six principles') + rows(prin) + '</div></section>' +
+      '<section class="prin band"><div class="wrap">' + bar('03', 'How we design') + rows(prin) + '</div></section>' +
       '<section class="proc wrap">' + bar('04', 'Process') + rows(steps) + '</section>' +
       (f.name ? '<section class="founder wrap">' + bar('05', f.role || 'Studio') + '<div class="cols2"><h2 class="h2">' + esc(f.name) + '</h2><p class="body muted">' + esc(f.bio || '') + '</p></div></section>' : '') +
       invite('—');
@@ -541,9 +566,9 @@
       '<div class="ct"><form id="brief" name="brief" novalidate><p hidden><label>Leave empty <input name="bot-field" id="f-bot"></label></p>' +
         '<fieldset><legend class="meta">' + T('Project type') + '</legend><div class="chips">' + TYPES.map(function (x, i) { return '<input type="radio" name="type" id="ty' + i + '" value="' + esc(x) + '"><label for="ty' + i + '">' + T(x) + '</label>'; }).join('') + '</div></fieldset>' +
         '<div class="row2"><div class="field"><label class="fl meta" for="f-loc">' + T('Location') + '</label><input id="f-loc" type="text" placeholder="' + T('e.g. Sukhumvit, Bangkok') + '"></div>' +
-        '<div class="field"><label class="fl meta" for="f-size">' + T('Size') + '</label><select id="f-size">' + opt(['Under 100 sqm', '100–250 sqm', '250–500 sqm', 'Over 500 sqm', 'Not sure yet']) + '</select></div></div>' +
+        '<div class="field"><label class="fl meta" for="f-size">' + T('Size') + '</label><select id="f-size">' + opt(['Under 30 sqm (kiosk, small café)', '30–100 sqm', '100–250 sqm', '250–500 sqm', 'Over 500 sqm', 'Not sure yet']) + '</select></div></div>' +
         '<div class="row2"><div class="field"><label class="fl meta" for="f-date">' + T('Target completion') + '</label><input id="f-date" type="month"></div>' +
-        '<div class="field"><label class="fl meta" for="f-budget">' + T('Budget') + '</label><select id="f-budget">' + opt(['Under 3M THB', '3–8M THB', '8–15M THB', 'Over 15M THB', 'Prefer to discuss']) + '</select></div></div>' +
+        '<div class="field"><label class="fl meta" for="f-budget">' + T('Budget') + '</label><select id="f-budget">' + opt(['Under 500k THB', '500k–1M THB', '1–3M THB', '3–8M THB', 'Over 8M THB', 'Not sure yet', 'Prefer to discuss']) + '</select></div></div>' +
         '<div class="field"><label class="fl meta" for="f-note">' + T('The idea, in a sentence') + '</label><textarea id="f-note" rows="3" placeholder="' + T('A 40-seat omakase counter. Dark, quiet, timber and stone.') + '"></textarea></div>' +
         '<div class="row2"><div class="field"><label class="fl meta" for="f-name">' + T('Your name') + '</label><input id="f-name" type="text" autocomplete="name" required></div>' +
         '<div class="field"><label class="fl meta" for="f-contact">' + T('Email, LINE or phone') + '</label><input id="f-contact" type="text" autocomplete="email" required></div></div>' +
@@ -713,6 +738,7 @@
   }
   function initEst() {
     var box = main.querySelector('.est'); if (!box) return;
+    if (/[?&]est=1/.test(location.hash + location.search)) setTimeout(function () { box.scrollIntoView({ behavior: 'auto' }); }, 350);
     var ea = $('ea'), en = $('en'), es = $('esend');
     function upd() {
       var a = Math.max(0, Math.min(2000, parseFloat(ea.value) || 0));
