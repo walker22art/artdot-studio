@@ -472,7 +472,7 @@
     var facts = [['Type', pf(p, 'type')], ['Status', t(STATUS[p.status])], ['Location', p.place ? t(p.place) : ''], ['Year', p.year, 1], ['Images', t(p.imagery === 'photo' ? 'Photography' : 'Visualisation')]]
       .filter(function (f) { return f[1]; }).map(function (f) { return '<div><dt class="meta">' + T(f[0]) + '</dt><dd' + (f[2] ? ' class="num"' : '') + '>' + esc(f[1]) + '</dd></div>'; }).join('');
     var heroBtn = function (cls, sizes) {
-      return '<button class="zoom" type="button" data-lb="0" aria-label="' + T('Enlarge image') + ': ' + esc(info(p, hero).cap || p.name) + '">' + ph(p, hero, { cls: cls, eager: true, sizes: sizes, natural: tall }) + frost(p) + '</button>';
+      return '<button class="zoom" type="button" data-lb="0" aria-label="' + T('Enlarge image') + ': ' + esc(info(p, hero).cap || p.name) + '">' + ph(p, hero, { cls: cls, eager: true, sizes: sizes, natural: tall }) + '</button>';
     };
     var top = '<div class="bar meta"><a href="#/work">← ' + T('Projects') + '</a><span class="muted">' + nn(p.n) + ' / ' + nn(P.length) + '</span></div>';
     var head = '<div class="wrap">' + top + '<header class="p-title"><span class="ghost-t" aria-hidden="true">' + esc(p.name) + '</span><div><span class="meta p-code">' + code(p) + ' // ' + esc(pf(p, 'type')) + '</span><h1 class="display">' + esc(p.name) + '</h1></div><p class="lede">' + esc(pf(p, 'line')) + '</p></header></div>' +
@@ -767,7 +767,7 @@
         '<div class="ld-cta rv">' + main1 + (d.est ? '<a class="lk meta ld-est" href="#" data-go="est">' + esc(l(['Not sure of budget? Estimate it', 'ยังไม่รู้งบ? ลองประเมิน'])) + ' →</a>' : '<a class="lk meta" href="#/work">' + esc(l(d.cta2)) + ' →</a>') + '</div>' +
         '<p class="assure-s meta rv">' + esc(l(['Free consultation · no obligation · reply within one working day', 'ปรึกษาฟรี · ไม่มีข้อผูกมัด · ตอบภายใน 1 วันทำการ'])) + '</p>' +
         '</section>' +
-      '<figure class="wrap"><div class="frost-host">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + frost(hp, { kicker: l(['Selected work', 'ผลงาน']) }) + '</div><figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
+      '<figure class="wrap"><div class="frost-host">' + ph(hp, hp.hero || hp.cover, { cls: 'rvi st-lead', eager: true, sizes: '(max-width:1440px) 90vw, 1280px' }) + '</div><figcaption class="meta"><b>' + code(hp) + '</b><span>' + esc(hp.name) + ' // ' + esc(pf(hp, 'type')) + '</span></figcaption></figure>' +
       (d.est ? '<section class="prac wrap">' + bar(nn(++N), l(['Budget control in three steps', 'คุมงบ 3 ขั้น'])) + rows(LBUDGET.map(pair)) + '</section>' +
         '<section class="prac wrap">' + bar(nn(++N), l(['Every size of shop', 'รับทุกขนาดร้าน'])) + rows(LSIZE.map(pair)) + '</section>' + estBlock(l) : '') +
       '<section class="prac wrap">' + bar(nn(++N), l(d.why[0])) + rows(d.why[1].map(pair)) + '</section>' +
