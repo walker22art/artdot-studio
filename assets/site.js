@@ -352,7 +352,7 @@
     return '<section class="dz wrap"><div class="dz-in rv"><div class="dz-img">' + ph0 + '</div><div class="dz-t">' +
       '<p class="meta">' + (th ? 'สตูดิโอ' : 'The studio') + '</p>' +
       '<h2 class="h2">' + esc(C.founderName ? C.founderName + (th ? ' · นักออกแบบผู้ก่อตั้ง art.' : ' · founding designer of art.') : (th ? 'นักออกแบบผู้ก่อตั้ง art.' : 'The founding designer of art.')) + '</h2>' +
-      '<p class="dz-q">' + esc(th ? '“ร้านที่ดีต้องสวย ขายได้ และอยู่ในงบที่เจ้าของสบายใจ”' : '“A good place should look beautiful, work hard, and stay within a budget its owner is comfortable with.”') + '</p>' +
+      '<p class="dz-q">' + esc(th ? '“พื้นที่ที่ดีไม่ได้แค่สวยในรูป แต่ต้องใช้งานได้จริงทุกวัน”' : '“A good space is not only beautiful in photographs. It has to work every day.”') + '</p>' +
       '<p class="body muted">' + esc(th ? 'ผมดูแลทุกโปรเจกต์เอง ตั้งแต่คุยกันครั้งแรกจนส่งมอบ' : 'I look after every project myself, from the first conversation to handover.') + '</p>' +
       '<a class="lk meta" href="#/contact">' + (th ? 'คุยกับเรา' : 'Get in touch') + ' →</a></div></div></section>';
   }
@@ -371,8 +371,6 @@
         '<a class="lk sel2-all meta" href="#/work">' + T('All projects') + ' (' + P.length + ') →</a></section>' +
       '<section class="quiet dark wrap"><p class="h2" data-words>' + T('art. designs restaurants, cafés and homes in Bangkok. Beautiful, easy to use, and within your budget.') + '</p>' +
         '<a class="lk meta rv" href="#/studio">' + T('The studio') + ' →</a></section>' +
-      '<section class="doors wrap"><a class="door rv" href="#/restaurant-design"><span class="meta">' + T('Restaurants, bars, cafés') + '</span><span class="h2">' + T('Restaurant design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a>' +
-      '<a class="door rv" href="#/home-design"><span class="meta">' + T('Private homes') + '</span><span class="h2">' + T('Home design') + '</span><span class="go meta">' + T('Learn more') + ' →</span></a></section>' +
       designer() +
       invite();
   }
@@ -848,7 +846,7 @@
     initSeq();
     observe(); onScroll(); initEditorialMotion();
     track('page_view', { page_title: doc.title, page_location: location.href, page_path: location.pathname + location.search + (PATH ? '' : location.hash) });
-    if (dock) { dockRefresh(); dock.classList.add('show'); }
+    if (dock) { dockRefresh(); var ad = r.name === 'restaurant-design' || r.name === 'home-design' || /^landing/.test(r.name); dock.classList.toggle('show', ad); dock.classList.toggle('off', !ad); }
     motionButton.textContent = root.classList.contains('motion-paused') ? (LANG==='th'?'หยุดภาพเคลื่อนไหวแล้ว':'Motion off') : (LANG==='th'?'หยุดภาพเคลื่อนไหว':'Pause motion');
   }
   function navigate() {
