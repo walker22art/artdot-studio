@@ -47,6 +47,7 @@ window.SITE = {
     messenger: "https://m.me/1367354169790186",
     instagram: "https://www.instagram.com/art.studiobkk/",
     whatsapp: "https://wa.me/66875501155",
+    founderPhoto: "/assets/founder.webp",
     city: "Bangkok, Thailand",
     founder: { name: "", role: "Art Director", bio: "" }
   },
