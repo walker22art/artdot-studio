@@ -27,6 +27,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null; if (!a) return;
     var h = a.getAttribute('href') || '';
+    /* Google Ads conversion: someone reached out (LINE, phone, Messenger, WhatsApp, email) */
+    if (/lin\.ee|line\.me|^tel:|m\.me\/|messenger\.com|wa\.me|whatsapp|^mailto:/.test(h)) track('conversion', { send_to: 'AW-18600332071/GL7ECJKYrsodEKeWqqVF', value: 1.0, currency: 'THB' });
     if (/lin\.ee|line\.me/.test(h)) track('line_click', { page_path: location.pathname });
     else if (/^mailto:/.test(h)) track('email_click', { page_path: location.pathname });
     else if (/m\.me\/|messenger\.com/.test(h)) track('messenger_click', { page_path: location.pathname });
